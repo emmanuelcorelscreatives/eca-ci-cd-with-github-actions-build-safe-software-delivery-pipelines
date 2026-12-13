@@ -1,0 +1,21 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 32: Security scans
+Resource: npm-security-check.txt
+Purpose: Copyable workflow addition and matching triage document for a Node application with a committed npm lockfile.
+
+Add immediately after the existing npm ci step in the application's validation job:
+
+- name: Audit production dependencies
+  run: npm audit --omit=dev --audit-level=high
+
+Save the following as docs/security-triage.md, replacing the owner role with an assignable person or team:
+
+# Production dependency audit triage
+
+Scope: Review production npm dependencies for the application during pull-request validation.
+Owner: The repository's designated dependency maintainer. Assign a named person or team before using this rule.
+Evidence: In a tracking issue, link the pull request and workflow run; record the affected package and version, advisory, dependency path, and decision.
+High or critical finding: The owner investigates before merge, selects a compatible update or another safe response, records the decision, and reruns validation after the change.
+Moderate or low finding: The owner records a tracking issue and schedules a review, even if the audit step passes.
+Incomplete audit: The owner investigates the registry or command failure and reruns the audit. An incomplete scan is not a clean result.
+
+Verified course plan date: 2026-11-04

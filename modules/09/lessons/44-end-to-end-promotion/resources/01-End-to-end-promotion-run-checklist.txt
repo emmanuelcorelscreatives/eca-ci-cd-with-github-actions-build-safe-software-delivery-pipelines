@@ -1,0 +1,17 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 44: End-to-end promotion
+Resource: End-to-end promotion run checklist
+Purpose: Help the student follow the existing pipeline in order without rebuilding between environments.
+
+Use the course repository’s actual workflow, branch, job, environment, and artifact names.
+
+[ ] Open the prepared pull request into the release branch. Wait for its latest required checks and applicable pull-request review.
+[ ] Merge only when repository requirements are met. Identify the commit that landed on the release branch.
+[ ] Open the release workflow run for that landed commit. Confirm its validation jobs pass.
+[ ] Confirm one build job uploads the release artifact. Identify the artifact produced by that run.
+[ ] Confirm staging retrieves that stored artifact. Check the staging deployment result, deployed version, health result, and established smoke test.
+[ ] Stop if staging fails or its deployed artifact identity differs from the stored build.
+[ ] Before production-like promotion, examine the candidate and obtain the configured environment review or documented manual approval decision.
+[ ] Confirm the production-like job retrieves the same stored build. Wait for its deployment and post-deployment checks.
+[ ] Compare the production-like deployed version with staging and the stored artifact. If deployment or verification fails, follow the established recovery procedure.
+
+Verified course plan date: 2026-11-04

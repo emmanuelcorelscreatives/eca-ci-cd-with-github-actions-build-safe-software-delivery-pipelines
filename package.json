@@ -1,0 +1,14 @@
+{
+  "name": "course28-safe-delivery",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "lint": "node scripts/check-syntax.cjs",
+    "test": "node --test test/*.test.cjs",
+    "build": "node scripts/build.cjs",
+    "gate": "node scripts/check-gates.cjs"
+  }
+}

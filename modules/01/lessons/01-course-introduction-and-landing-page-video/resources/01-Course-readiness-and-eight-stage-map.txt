@@ -1,0 +1,64 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 1: Course Introduction and Landing-Page Video
+Resource: Course readiness and eight-stage map
+Purpose: Confirm the starting skills and keep the complete practical course sequence visible.
+
+COURSE READINESS
+
+Git and repository work
+[ ] I can access the supplied course repository.
+[ ] I can clone a repository.
+[ ] I can create and switch to a branch.
+[ ] I can commit and push a change.
+[ ] I can open and update a pull request.
+
+Local tools
+[ ] I have a browser and code editor available.
+[ ] Git is installed.
+[ ] I have the runtime and package manager required by the supplied application.
+[ ] I can run the application’s documented setup, lint, test, and build commands.
+[ ] I can read terminal output and identify which command reported an error.
+
+Configuration and access
+[ ] I can edit YAML while preserving indentation.
+[ ] I can open the repository’s Actions area.
+[ ] I know whether I have access to repository settings and environments.
+[ ] I will use the clearly marked training simulation when a hosted protection feature is unavailable.
+[ ] I understand that staging and production-like targets are isolated training targets.
+
+FINAL PIPELINE OUTCOME
+[ ] A pull request begins validation without receiving deployment privileges.
+[ ] Required checks must pass before a release build proceeds.
+[ ] The release is built once from tested source.
+[ ] The stored artifact records its source commit, dependency versions, version, and checksum.
+[ ] The same stored artifact is used for staging and production-like promotion.
+[ ] Security, quality, and review gates control promotion.
+[ ] Post-deployment checks cover service health and one business-critical behavior.
+[ ] A compatible known-good artifact can be restored without a manual rebuild.
+[ ] The evidence trail links source, validation, artifact, review, deployments, verification, and recovery.
+
+EIGHT PRACTICAL STAGES
+1. Workflow foundations
+   Pull-request validation, jobs, runners, steps, lint, tests, and useful failure output.
+
+2. Build artifacts and caching
+   Reproducible builds, artifact identity, checksums, cache separation, and retention.
+
+3. Workflow reuse and matrices
+   Reusable workflows, composite actions, bounded test matrices, and concurrency.
+
+4. Secrets and trust boundaries
+   Minimum permissions, short-lived credentials, untrusted inputs, and dependency integrity.
+
+5. Environments and approvals
+   Staging and production-like settings, promotion decisions, protection, and artifact identity.
+
+6. Security and quality gates
+   Focused security checks, readable test reports, blocking thresholds, exceptions, and gate verification.
+
+7. Rollback and failure recovery
+   Deployment verification, compatible rollback, partial-failure decisions, and an operator runbook.
+
+8. Capstone delivery pipeline
+   End-to-end promotion, connected audit evidence, operational ownership, risk review, and final delivery.
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,25 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 35: Gate verification
+Resource: .github/workflows/gate-verification.yml
+Purpose: Copyable, isolated pull-request fixture with one deliberately failing gate and a non-deploying downstream promotion marker.
+
+name: Gate verification fixture
+on: pull_request
+permissions: {}
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Seed blocking failure
+        run: |
+          echo "Fixture: blocking gate failure"
+          exit 1
+  promotion:
+    needs: gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Promotion marker, no deployment
+        run: |
+          echo "PROMOTION MARKER: would promote"
+
+
+Verified course plan date: 2026-11-04

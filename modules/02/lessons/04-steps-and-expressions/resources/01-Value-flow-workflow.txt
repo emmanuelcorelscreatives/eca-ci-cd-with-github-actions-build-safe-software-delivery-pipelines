@@ -1,0 +1,45 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 4: Steps and expressions
+Resource: Value flow workflow
+Purpose: A complete workflow file demonstrating a non-secret step output, job output, and dependent-job read.
+
+Save as .github/workflows/value-flow.yml
+
+name: Value flow
+
+on:
+  pull_request:
+
+permissions: {}
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      run_label: ${{ steps.make_label.outputs.run_label }}
+    steps:
+      - name: Create run label
+        id: make_label
+        env:
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          run_label="pr-check-${RUN_NUMBER}"
+          echo "run_label=$run_label" >> "$GITHUB_OUTPUT"
+
+      - name: Read step output
+        env:
+          RUN_LABEL: ${{ steps.make_label.outputs.run_label }}
+        run: |
+          printf 'Step output: %s\n' "$RUN_LABEL"
+
+  report:
+    needs: prepare
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read job output
+        env:
+          RUN_LABEL: ${{ needs.prepare.outputs.run_label }}
+        run: |
+          printf 'Job output: %s\n' "$RUN_LABEL"
+
+
+Verified course plan date: 2026-11-04

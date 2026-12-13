@@ -1,0 +1,20 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 23: Dependency integrity
+Resource: Action update review checklist
+Purpose: Guide the maintainer who reviews a proposed change to a pinned action.
+
+[ ] The action is still sourced from the approved canonical repository.
+[ ] The proposed full commit identifier was copied or verified in that repository.
+[ ] The commit is associated with the release or tag named in the workflow comment.
+[ ] The release notes have been reviewed.
+[ ] The old and new commits have been compared.
+[ ] action.yml or action.yaml has been reopened at the proposed commit.
+[ ] Every changed main, pre, and post entry point has been identified.
+[ ] Changes to the executable entry-point files have been reviewed.
+[ ] Unexpected new nested actions, commands, downloads, or cleanup behavior have been investigated.
+[ ] The workflow uses the complete commit identifier rather than a moving branch or major-version tag.
+[ ] The readable release comment is on the same line as the pinned reference.
+[ ] The repository’s existing validation checks pass.
+[ ] The dependency review record has been updated when the decision or executable behavior changed.
+[ ] The update has received the review required by the repository’s maintenance policy.
+
+Verified course plan date: 2026-11-04

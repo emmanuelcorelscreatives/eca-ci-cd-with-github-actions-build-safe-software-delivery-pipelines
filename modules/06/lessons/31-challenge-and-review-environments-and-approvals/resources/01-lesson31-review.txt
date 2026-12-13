@@ -1,0 +1,45 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 31: Challenge and review: Environments and approvals
+Resource: lesson31-review.txt
+Purpose: Practice a rejected-promotion comparison, then record evidence from the learner’s own deployment run.
+
+SIMULATED EXERCISE — NOT A REAL GITHUB RUN
+Candidate artifact: build-42
+Staging deployment record: build-42; environment: staging
+Staging target observation: build-42
+Promotion review: environment production-like; decision rejected; reviewer: simulated reviewer; comment: Do not promote this candidate
+Production-like earlier deployment record: build-41
+Production-like target observation: build-41
+Conclusion: build-42 reached staging; its promotion was rejected; production-like was observed running build-41. No production-like deployment of build-42 is established.
+
+SIMULATED MISMATCH VARIANT — NOT A REAL TARGET RESULT
+Keep the same candidate, staging record, and rejected review. Replace only the production-like target observation with build-43.
+Conclusion: discrepancy. Preserve the rejected review and the build-43 observation. Investigate how build-43 reached the target; do not describe build-42 as promoted.
+
+YOUR RUN — EVIDENCE WORKSHEET
+Repository:
+Workflow run link:
+Run attempt, if relevant:
+Complete source commit:
+Stored artifact version or identifier:
+Stored artifact checksum, if recorded:
+Staging deployment record or job link:
+Staging record’s version and environment:
+Staging target’s independently observed version:
+Staging observation time and evidence location:
+Production-like deployment record or job link:
+Production-like record’s version and environment:
+Production-like target’s independently observed version:
+Production-like observation time and evidence location:
+Review environment:
+Review decision: approved / rejected / awaiting / unconfirmed
+Reviewer account or manual decision-maker:
+Decision comment and record location:
+Decision type: GitHub required-reviewer / documented manual / simulated exercise
+Relevant environment configuration snapshot and location:
+Missing or ambiguous evidence:
+Discrepancy, if any:
+Original observed run outcome:
+Conclusion supported by the evidence:
+Future evidence-producing change, if needed:
+
+Verified course plan date: 2026-11-04

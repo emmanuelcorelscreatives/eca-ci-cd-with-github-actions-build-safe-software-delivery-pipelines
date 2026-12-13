@@ -1,0 +1,83 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 45: Audit evidence
+Resource: release-evidence.txt
+Purpose: Fillable index connecting a real release and its numbered stage results to the records that support each claim.
+
+RELEASE EVIDENCE — fill from actual records; leave unknown fields as UNRESOLVED.
+Repository:
+Release version or candidate:
+Release record location:
+
+1. SOURCE
+Source commit, full SHA:
+Commit link:
+Source pull request link, if applicable:
+Pull request head SHA:
+Validation run tested SHA:
+What the validation run tested (head or test merge commit):
+Relationship of tested code to release build source; supporting record:
+
+2. VALIDATION
+Validation run link and ID:
+Event and attempt:
+Required job name | conclusion | job link | relevant result or log link:
+Gate result and supporting link:
+
+3. BUILD AND STORED DELIVERABLE
+Build run link and ID:
+Build attempt and source SHA:
+Build job conclusion and link:
+Artifact name and ID:
+Artifact API digest, if present:
+Artifact expiration, if present:
+Deliverable file checksum from build manifest, if present:
+Manifest or upload-step evidence link:
+
+4. STAGING
+Environment name:
+Deployment record link and associated commit:
+Deployment status and workflow run/job link:
+Selected build run and artifact ID, or recorded version and file checksum:
+Download/deployment log link:
+Health and smoke-test result links:
+
+5. REVIEW AND PRODUCTION-LIKE PROMOTION
+Promotion workflow run link and ID; attempt:
+Environment requiring decision:
+Review decision, reviewer, and review-history link; OR documented manual decision record and version:
+Production-like environment name:
+Deployment record link and associated commit:
+Deployment status and workflow run/job link:
+Selected build run and artifact ID, or recorded version and file checksum:
+Download/deployment log link:
+Health and smoke-test result links:
+Staging/production-like artifact identity comparison and supporting links:
+
+6. NUMBERED STAGE RESULTS — enter an actual link and brief finding for each
+1 Workflow foundations — run/job link; finding:
+2 Build artifacts and caching — run/artifact link; finding:
+3 Workflow reuse and matrices — run/job link; finding:
+4 Secrets and trust boundaries — review/run link; finding:
+5 Environments and approvals — decision/deployment link; finding:
+6 Security and quality gates — failed or passed gate link; finding:
+7 Rollback and failure recovery — exercise/verification link; finding:
+8 Capstone end-to-end release — release/promotion link; finding:
+
+7. NEGATIVE CHECK
+Failed candidate or SIMULATION:
+Failed candidate source SHA:
+Failed validation run, attempt, job, and failing log step links:
+Same candidate's promotion run or blocked/skipped-job link, if any:
+Observed conclusion, or blank for simulation:
+
+8. BACKWARD READ
+Production-like deployment → decision → stored artifact → build → source → applicable validation: connected / UNRESOLVED
+Staging deployment → stored artifact → build → source → applicable validation: connected / UNRESOLVED
+Unresolved connection and what record would establish it:
+
+Read-only inspection from GitHub CLI, run inside the repository; replace RUN_ID with an actual run number before executing:
+gh run view RUN_ID --json databaseId,attempt,event,headSha,conclusion,jobs,url
+gh api 'repos/{owner}/{repo}/actions/runs/RUN_ID/artifacts'
+gh api 'repos/{owner}/{repo}/actions/runs/RUN_ID/approvals'
+The single-quoted API endpoints also work in PowerShell. Do not treat an artifact API digest as the checksum of a file inside the artifact.
+
+Verified course plan date: 2026-11-04

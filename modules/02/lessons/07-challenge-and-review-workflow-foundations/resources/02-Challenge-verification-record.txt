@@ -1,0 +1,21 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 7: Challenge and review: Workflow foundations
+Resource: Challenge verification record
+Purpose: Captures the prediction, input, observed diagnostic, and decision without inventing a run outcome.
+
+Pull request: ____________________
+Fixture path: ____________________
+Deliberately wrong assertion or input: ____________________
+Predicted workflow: ____________________
+Predicted failing job and command: ____________________
+Latest fixture commit: ____________________
+Run inspected: ____________________
+Observed job and failed step: ____________________
+First relevant diagnostic line or link: ____________________
+What that line says is wrong: ____________________
+Other failed jobs or skipped dependent jobs, if any: ____________________
+Prediction versus observation: ____________________
+Decision: Verified / Not yet verified
+
+Mark Verified only when the latest relevant run reaches the intended command, that job fails, and its log identifies the fixture's cause. Keep the deliberate failure unmerged.
+
+Verified course plan date: 2026-11-04

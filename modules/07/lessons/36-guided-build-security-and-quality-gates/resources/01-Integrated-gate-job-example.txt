@@ -1,0 +1,74 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 36: Guided build: Security and quality gates
+Resource: Integrated gate job example
+Purpose: Copy the scan and quality steps into the corresponding jobs of the existing release workflow without replacing its trigger, build, deployments, or approvals.
+
+Example for an npm application with a committed package-lock.json and supported Node.js 22. Use the repository’s reviewed action references and selected Node version when integrating. Add these jobs under the existing jobs: key; retain the existing release jobs.
+
+  security_scan:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: npm ci
+      - name: Audit dependencies
+        run: |
+          mkdir -p gate-evidence
+          npm audit --omit=dev --audit-level=high --json > gate-evidence/audit.json
+      - name: Retain security evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: security-gate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: gate-evidence/
+          if-no-files-found: warn
+
+  quality_gate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: npm ci
+      - name: Run application tests and candidate drill
+        shell: bash
+        run: |
+          mkdir -p gate-evidence
+          set -o pipefail
+          npm test 2>&1 | tee gate-evidence/app-tests.log
+          if [ -f gate-drill/release-candidate.mjs ]; then
+            node --test --test-reporter=spec --test-reporter=junit --test-reporter-destination=stdout --test-reporter-destination=gate-evidence/gate-drill.xml gate-drill/release-candidate.mjs 2>&1 | tee gate-evidence/gate-drill.log
+          fi
+      - name: Retain quality evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: quality-gate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: gate-evidence/
+          if-no-files-found: warn
+
+Edit the existing staging job's needs to include its existing prerequisites plus security_scan and quality_gate. Edit the existing promotion job's needs to include its existing prerequisites plus both gates. For jobs named build, deploy_staging, and promote, the relevant lines are:
+
+  deploy_staging:
+    needs: [build, security_scan, quality_gate]
+    # Keep the existing job body.
+
+  promote:
+    needs: [deploy_staging, security_scan, quality_gate]
+    # Keep the existing job body, environment, and review controls.
+
+Do not paste the two abbreviated deployment jobs over their existing bodies.
+
+Verified course plan date: 2026-11-04

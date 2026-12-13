@@ -1,0 +1,64 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 19: Challenge and review: Workflow reuse and matrices
+Resource: Reuse-boundary probe files
+Purpose: Copyable example for a Node application that already has package.json, package-lock.json, and a working npm test script; adapt the existing matrix and test command when those differ.
+
+FILE .github/workflows/pr-validation.yml
+name: Pull request validation
+on:
+  pull_request:
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Node ${{ matrix.node }}
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['22', '24']
+    uses: ./.github/workflows/reusable-checks.yml
+    with:
+      node-version: ${{ matrix.node }}
+
+FILE .github/workflows/reusable-checks.yml
+name: Reusable checks
+on:
+  workflow_call:
+    inputs:
+      node-version:
+        required: true
+        type: string
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check on Node ${{ inputs.node-version }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ inputs.node-version }}
+          package-manager-cache: false
+      - name: Install dependencies
+        run: npm ci
+      - name: Run application tests
+        run: npm test
+      - name: Run reuse boundary probe
+        run: node --test .github/probes/reuse-boundary.test.cjs
+
+FILE .github/probes/reuse-boundary.test.cjs
+const assert = require('node:assert/strict');
+const test = require('node:test');
+
+test('reused matrix failure stays identifiable', () => {
+  const major = Number(process.versions.node.split('.')[0]);
+  assert.notEqual(major, 24, 'Intentional reuse-boundary probe: Node 24 must fail');
+});
+
+Run this on a pull request. Inspect both completed matrix cases and the actual failing job log. For cleanup, delete the probe file and the entire named probe step, then push again. Keep the earlier run as evidence; do not leave the deliberate failure in the ordinary checks.
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,48 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 23: Dependency integrity
+Resource: External action dependency review worksheet
+Purpose: Record each external action’s provenance, executable code, pinning decision, and update path.
+
+# External action dependency review
+
+Reviewed: YYYY-MM-DD
+Reviewer: ____________________
+Workflow files reviewed: ____________________
+Repository locking policy: workflow dependency lockfile / full commit pins / other documented policy
+
+## Inventory
+
+| Workflow | Action reference | Purpose | Canonical repository | Claimed release (unverified) | Example full commit pin | Executable entry points | Decision |
+|---|---|---|---|---|---|---|---|
+| .github/workflows/pr-validation.yml | actions/checkout | Place repository files in the workspace | actions/checkout | v7.0.1 | 3d3c42e5aac5ba805825da76410c181273ba90b1 | dist/index.js; post: dist/index.js | UNRESOLVED — example only; provenance review not retained |
+| .github/workflows/pr-validation.yml | actions/setup-node | Prepare the required Node.js environment | actions/setup-node | v7.1.0 | 949feb2413d6458794dcd2491c4babbbce0c15c1 | dist/setup/index.js; post: dist/cache-save/index.js | UNRESOLVED — example only; provenance review not retained |
+| | | | | | | | |
+
+The sample hashes and release labels below are supplied examples, not evidence that these commits exist in the canonical repositories or were approved. A 40-character hash is only a syntactic pin. Do not copy it into a runnable workflow until canonical provenance, release association and executable entry points have been independently verified and recorded. This offline review did not make those network checks.
+
+## Review evidence
+
+For each action, record:
+
+- The canonical owner and repository.
+- The release or tag associated with the selected commit.
+- Confirmation that the commit belongs to the canonical repository, not a fork.
+- The action.yml or action.yaml runs type.
+- Every main, pre, and post entry point that may execute.
+- The release notes or commit comparison reviewed.
+- Any maintenance or provenance signal used in the decision.
+- The final approval, rejection, or temporary exception and its reason.
+
+## Update path
+
+1. Receive an update pull request from the approved dependency update tool.
+2. Confirm the proposed commit still belongs to the canonical repository.
+3. Confirm which release or tag is associated with the proposed commit.
+4. Read the release notes.
+5. Compare the currently pinned commit with the proposed commit.
+6. Reopen action.yml or action.yaml and inspect changed main, pre, and post entries.
+7. Review changes to the executable files named by the runs section.
+8. Run the repository’s existing validation checks.
+9. Update this record if the provenance, executable behavior, or pinning decision changes.
+10. Merge only after the review is complete.
+
+Verified course plan date: 2026-11-04

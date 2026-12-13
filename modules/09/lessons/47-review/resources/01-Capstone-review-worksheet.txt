@@ -1,0 +1,45 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 47: Review
+Resource: Capstone review worksheet
+Purpose: Turn the learner's existing release and recovery evidence into a bounded review without inventing results.
+
+# Supported claims
+For each claim: observation; commit; run or record link; exact behavior shown.
+- Validation and blocking gate:
+- Stored build and artifact identity:
+- Staging and promotion decision:
+- Deployment health and business-critical smoke test:
+- Recovery behavior:
+
+# Unresolved risks
+For each risk: possible failure; consequence; evidence already available; evidence still needed.
+- Training target versus eventual deployment target:
+- Approval enforcement or credential boundary:
+- Artifact availability and data compatibility during recovery:
+
+# Assumptions
+For each assumption: statement; supported, untested, or contradicted; record or person who can confirm it.
+- Target configuration:
+- Expected change frequency:
+- Artifact retention and compatibility:
+
+# Cost limits
+Measured runner time per candidate, summed across jobs: ____
+Expected candidates per month (assumption): ____
+Expected reruns per month (assumption): ____
+Estimated runner time = measured time per candidate × expected candidates, plus a separately stated rerun allowance.
+Runner and repository type: ____
+Retained artifact and cache storage: ____
+External target or maintenance costs: ____
+Owner-account usage checked by: ____
+Review frequency and usage level that prompts reassessment: ____
+Do not treat the estimate as an invoice or a guaranteed price.
+
+# Next uncertainty
+Highest-priority unanswered question: ____
+Why its consequence matters: ____
+Most direct authorized check: ____
+Owner: ____
+Access, time, or cost constraint: ____
+Decision to make after that evidence: ____
+
+Verified course plan date: 2026-11-04

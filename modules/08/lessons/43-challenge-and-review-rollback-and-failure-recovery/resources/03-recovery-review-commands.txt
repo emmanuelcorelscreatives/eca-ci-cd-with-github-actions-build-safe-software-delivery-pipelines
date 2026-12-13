@@ -1,0 +1,32 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 43: Challenge and review: Rollback and failure recovery
+Resource: recovery-review-commands.txt
+Purpose: Provides the exact retrieval and comparison commands used during the lesson.
+
+# Open the existing GitHub Actions run when RUN_ID is already known.
+gh run view "$RUN_ID" --web
+
+# Retrieve the recorded evidence artifact from that run.
+rm -rf "review-evidence"
+mkdir -p "review-evidence"
+gh run download "$RUN_ID" --name "recovery-evidence" --dir "review-evidence"
+
+# Confirm that the recovered version matches the recovery card.
+jq -e --slurpfile card "ops/recovery-card.json" '.deployed.version == $card[0].expected_version' "review-evidence/recovery-evidence.json"
+
+# Confirm the recorded health result.
+jq -e --slurpfile card "ops/recovery-card.json" '.health.http_status == $card[0].health.expected_http_status and .health.state == $card[0].health.expected_state' "review-evidence/recovery-evidence.json"
+
+# Confirm the business-critical smoke result.
+jq -e --slurpfile card "ops/recovery-card.json" '.business_smoke.http_status == $card[0].business_smoke.expected_http_status and .business_smoke.result == $card[0].business_smoke.expected_result' "review-evidence/recovery-evidence.json"
+
+# Confirm that the observed schema is explicitly supported by the recovered version.
+jq -e --slurpfile card "ops/recovery-card.json" '(.data.schema_id) as $schema | ($card[0].data.compatible_schema_ids | index($schema)) != null' "review-evidence/recovery-evidence.json"
+
+# Inspect the recorded data observation.
+jq '.data' "review-evidence/recovery-evidence.json"
+
+# Review the runbook and recovery-review changes without modifying the evidence.
+git diff -- "docs/recovery-runbook.md" "review-evidence/recovery-review.md"
+
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,17 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 20: Token permissions
+Resource: Job token permissions review
+Purpose: Apply a job-by-job permission decision to the course workflows.
+
+For each job, list every checkout, GitHub API call, artifact download, and publishing step. Start with permissions: {} at workflow level, then grant job-level access only for identified operations.
+
+Checkout repository source with actions/checkout: contents: read.
+Lint, tests, and a build that only checks out source and uploads a workflow artifact: contents: read; do not add a GitHub write permission solely for the artifact upload.
+Download an artifact from the same workflow run without a GitHub token input: no additional GITHUB_TOKEN permission for that download.
+Download an artifact from another run with a GitHub token: actions: read on the downloading job; supply the download action’s github-token input and identify the source run.
+Create a GitHub deployment through an explicit API call: deployments: write on the job making that call.
+Create a GitHub release or write a tag using GITHUB_TOKEN: contents: write on that publishing job only.
+Job with no checkout or GitHub API operation: consider permissions: {}.
+
+Review reusable-workflow callers and called jobs: the called workflow cannot elevate permissions above its caller. Confirm no read-only job has contents: write, actions: write, or deployments: write without a specific operation requiring it. Review the workflow diff, then inspect each available job’s Set up job token-permissions listing and any authorization failures. Change only the permission required by an identified failing operation.
+
+Verified course plan date: 2026-11-04

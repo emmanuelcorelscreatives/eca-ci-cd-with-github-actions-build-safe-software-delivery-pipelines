@@ -1,0 +1,139 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 48: Guided build: Capstone delivery pipeline
+Resource: Capstone handover pack
+Purpose: Copy-ready start-here, evidence, decision, recovery, and self-review templates for the course repository.
+
+Place these documents beside the working application and workflows. Replace bracketed fields only with observed values; mark an unperformed step INCOMPLETE. Preserve the project's real filenames and commands when they differ from the examples.
+
+Repository layout:
+docs/START-HERE.md
+docs/DECISIONS.md
+docs/RECOVERY.md
+evidence/01-setup/record.md
+evidence/02-pull-request/record.md
+evidence/03-release/record.md
+evidence/04-artifact/record.md
+evidence/05-deployments/record.md
+evidence/06-recovery/record.md
+Working workflows, application, and deployment scripts stay in their existing locations.
+
+--- docs/START-HERE.md ---
+# Start here
+Repository: [owner/repository]
+Release branch: [actual branch]
+Training targets: [staging and production-like target names]
+Operator access required: [repository read/write as applicable; environment reviewer or documented approval authority; target access]
+Credentials: [configuration location and owner, never a value]
+Working pull-request, shared-check, release, and recovery workflow files: [actual paths]
+Existing deploy, smoke, and recovery commands: [actual paths or guide sections]
+Build deliverable and checksum filenames: [actual names]
+
+Operating sequence:
+1. Confirm repository, clean working tree, authentication, access, and target configuration. Fill evidence/01-setup/record.md.
+2. Open an unprivileged pull request; record the negative check, correction, required checks, and review in evidence/02-pull-request/record.md. Merge only when requirements are met.
+3. Record the release-branch commit; open the release run for that commit. Confirm release validation and a single build. Fill evidence/03-release/record.md.
+4. Select the artifact from that run by its actual name. Download it, verify its packaged-file checksum, and fill evidence/04-artifact/record.md.
+5. Confirm staging download, identity, health, and business smoke checks. Record the promotion decision and production-like deployment in evidence/05-deployments/record.md.
+6. For a recovery exercise or incident, follow docs/RECOVERY.md and fill evidence/06-recovery/record.md. Never substitute a newly built package for a stored rollback artifact.
+7. Review docs/DECISIONS.md and the self-review below before handover.
+
+Example terminal checks, run from the repository root; use the repository's actual workflow filename and release branch:
+git status --short
+gh auth status
+gh repo view --json nameWithOwner --jq .nameWithOwner
+gh pr checks "$PR_NUMBER"
+git fetch origin main
+RELEASE_SHA=$(git rev-parse origin/main)
+gh run list --workflow release.yml --commit "$RELEASE_SHA" --json databaseId,headSha,status,conclusion,url
+RUN_ID=[enter the actual release run ID in your shell]
+ARTIFACT_NAME=[enter the actual artifact name in your shell]
+gh run view "$RUN_ID" --json headSha,conclusion,url,jobs
+gh run download "$RUN_ID" -n "$ARTIFACT_NAME" -D evidence/04-artifact
+If the downloaded files include SHA256SUMS beside the packaged file: (cd evidence/04-artifact && sha256sum -c SHA256SUMS)
+Use the project's documented checksum command instead if its manifest has a different name or layout. Do not paste a secret into a terminal capture or evidence file.
+
+Self-review: award 0 for missing, 1 for recorded but not traceable, or 2 for traceable and internally consistent. A release is not complete merely because the total is high: every applicable safety gate must be traceable.
+[ ] Source and review: pull-request checks, failure/correction, review, and release commit agree. Score: [0/1/2]
+[ ] Build identity: release validation, single build, stored artifact, and verified checksum agree. Score: [0/1/2]
+[ ] Promotion: staging checks, reviewer decision, production-like deployment, and identical artifact agree. Score: [0/1/2]
+[ ] Recovery: compatible stored prior artifact, recovery decision/run, and post-recovery checks agree. Score: [0/1/2]
+[ ] Handover: working files, access requirements, retention, owner, and first-response path are documented. Score: [0/1/2]
+Total: [ /10]. Unresolved or incomplete item and owner: [ ].
+
+--- docs/DECISIONS.md ---
+# Pipeline decisions
+Runner and maintenance owner: [choice; owner; maintenance action]
+Shared checks and action/dependency pin maintenance: [paths; owner; review interval]
+Job token permissions and deployment credential boundary: [jobs; access rationale]
+Artifact naming, package checksum, storage, and retention: [actual configuration; expiry or limit; owner]
+Approval method and reviewer authority: [GitHub environment rule or documented manual alternative]
+Release and recovery concurrency or target-conflict rule: [actual configured behavior]
+Rollback compatibility limits, including data changes: [conditions that require a stop]
+First response when checks, staging, promotion, or recovery fails: [person/team; where to inspect]
+Known residual risks, assumptions, and cost limits: [specific item; evidence; owner; next decision]
+
+--- docs/RECOVERY.md ---
+# Recovery procedure
+Affected environment and currently deployed artifact: [ ]
+Observed failure and linked deployment/run: [ ]
+Known-good stored artifact name, source commit, package checksum, and originating run: [ ]
+Compatibility check: application version [ ]; data/schema changes [ ]; external dependencies [ ]; decision SAFE TO RESTORE / STOP [ ]; decision-maker and time [ ].
+If STOP: preserve logs, protect the target from further promotion, and contact [named owner/team]. Do not rebuild the prior version or assert that rollback succeeded.
+If SAFE TO RESTORE: use the repository's existing recovery workflow or documented deployment command with the recorded prior run and artifact. Record the workflow inputs or operator command, approver if applicable, run link, restored artifact identity, target, service-health result, business smoke result, and final target state in evidence/06-recovery/record.md.
+
+--- evidence/01-setup/record.md ---
+Date/time and operator: [ ]
+Repository and release branch: [ ]
+Clean-tree check and authentication check: [actual observations]
+Environment and reviewer configuration checked: [location and observation; no secrets]
+Deliverable/checksum filenames and retention setting: [ ]
+Blocker or INCOMPLETE: [ ]
+
+--- evidence/02-pull-request/record.md ---
+Pull-request link and branch: [ ]
+Negative-case head commit and failed run/check link: [ ]
+Exact failing step and command: [ ]
+Confirmation that no privileged deployment path ran for that change: [observed jobs]
+Corrected head commit and new run/check link: [ ]
+Required-check conclusions and review decision: [ ]
+Merge method, merge decision, and link: [ ]
+Blocker or INCOMPLETE: [ ]
+
+--- evidence/03-release/record.md ---
+Repository and release-branch commit: [ ]
+Related pull-request link and head commit: [ ]
+Release run identifier and link: [ ]
+Validation jobs and conclusions for release commit: [ ]
+Single build job and conclusion: [ ]
+Staging and promotion job links and conclusions: [ ]
+Blocker or INCOMPLETE: [ ]
+
+--- evidence/04-artifact/record.md ---
+Originating release run identifier and commit: [ ]
+Actual artifact name and retention/expiry information: [ ]
+Packaged file and checksum-manifest filenames: [ ]
+Package checksum recorded by build: [ ]
+Exact download and verification commands used: [ ]
+Observed local verification result and package checksum: [ ]
+Artifact archive digest, if recorded separately: [ ]
+Blocker or INCOMPLETE: [ ]
+
+--- evidence/05-deployments/record.md ---
+Staging target, deployment record, job link, and deployed artifact identity: [ ]
+Staging service-health and business smoke evidence: [ ]
+Reviewer or manual approver, decision, time, and linked candidate: [ ]
+Production-like target, deployment record, job link, and deployed artifact identity: [ ]
+Production-like service-health and business smoke evidence: [ ]
+Comparison of package checksums and originating artifact run across targets: [ ]
+Blocker or INCOMPLETE: [ ]
+
+--- evidence/06-recovery/record.md ---
+Drill or incident; isolated target and initial state: [ ]
+Failure observation or reason for exercise: [ ]
+Previously stored known-good artifact, source commit, checksum, and run: [ ]
+Compatibility findings, decision-maker, and SAFE TO RESTORE / STOP decision: [ ]
+Recovery workflow inputs or command and run link, if run: [ ]
+Observed restored artifact identity, health check, and business smoke result: [ ]
+Final target state and any remaining action: [ ]
+Blocker or INCOMPLETE: [ ]
+
+Verified course plan date: 2026-11-04

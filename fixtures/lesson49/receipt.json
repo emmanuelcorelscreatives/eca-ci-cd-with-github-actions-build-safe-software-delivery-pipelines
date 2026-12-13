@@ -1,0 +1,7 @@
+{
+  "kind": "SYNTHETIC_OFFLINE_FIXTURE_NOT_A_RELEASE",
+  "artifact": "stored-result.json",
+  "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "sha256": "3be90a04b0139948e1b0cd35d63e571a6d2f5c7143d6b990ee92b0d6ceec53d0",
+  "expected_total_cents": 800
+}

@@ -1,0 +1,27 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 18: Guided build: Workflow reuse and matrices
+Resource: .github/workflows/pr-validation.yml
+Purpose: Pull-request caller that runs exactly two Node configurations and cancels obsolete runs of the same pull request.
+
+name: PR validation
+on:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: pr-validation-checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    name: Node ${{ matrix.node }}
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['22', '24']
+    permissions:
+      contents: read
+    uses: ./.github/workflows/reusable-checks.yml
+    with:
+      node-version: ${{ matrix.node }}
+
+
+Verified course plan date: 2026-11-04

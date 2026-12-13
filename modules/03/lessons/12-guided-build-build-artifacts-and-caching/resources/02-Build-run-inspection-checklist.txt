@@ -1,0 +1,9 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 12: Guided build: Build artifacts and caching
+Resource: Build-run inspection checklist
+Purpose: Keep the demonstration focused on the stored output from the checked run.
+
+Before committing: Confirm package.json defines lint, test, and build scripts; package-lock.json is committed; npm run build writes a nonempty dist directory. Adjust all dist references together if needed.
+In Actions: Select the intended Stored release build run and note its commit, run ID, and attempt. Confirm Validate precedes Build once and package, and Store release follows both.
+After a successful run: Find the artifact named for that run ID, attempt, and commit. Confirm it contains the tar.gz file and SHA256SUMS. Open the Verify downloaded bytes and source step to confirm the downloaded copy was checked. Keep that stored artifact as the output of this run; do not substitute a local rebuild.
+
+Verified course plan date: 2026-11-04

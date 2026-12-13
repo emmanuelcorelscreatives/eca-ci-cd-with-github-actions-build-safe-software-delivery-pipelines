@@ -1,0 +1,11 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 12: Guided build: Build artifacts and caching
+Resource: Official implementation references
+Purpose: Source grounding for the workflow's action versions and artifact behavior.
+
+GitHub's setup-node documentation describes Node.js selection and npm cache behavior. ([github.com](https://github.com/actions/setup-node/blob/main/README.md?utm_source=openai))
+GitHub's checkout documentation describes checkout and persist-credentials. ([github.com](https://github.com/actions/checkout/blob/main/README.md?plain=1&utm_source=openai))
+GitHub's upload-artifact documentation describes artifact names, retention-days, and upload inputs. ([github.com](https://github.com/actions/upload-artifact?utm_source=openai))
+GitHub's download-artifact documentation describes downloading a named artifact into a chosen path. ([github.com](https://github.com/actions/download-artifact?azure-portal=true&utm_source=openai))
+GitHub's artifact documentation describes storage and digest validation; npm documents npm ci. ([docs.github.com](https://docs.github.com/en/actions/tutorials/store-and-share-data?utm_source=openai))
+
+Verified course plan date: 2026-11-04

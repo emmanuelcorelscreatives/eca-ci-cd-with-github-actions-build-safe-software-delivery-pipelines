@@ -1,0 +1,52 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 26: Environment configuration
+Resource: Deployment environment configuration worksheet
+Purpose: Record and verify target-specific GitHub environment configuration without copying confidential values into shared files.
+
+# Deployment Environment Configuration Record
+
+Repository: ______________________________
+Repository visibility: public / private / internal
+GitHub plan checked: ______________________________
+Checked by: ______________________________
+Checked on: ______________________________
+
+## Access and feature check
+
+- [ ] I can open repository "Settings".
+- [ ] I can open "Environments".
+- [ ] The "New environment" control is available.
+- [ ] I have owner access for a personal repository or admin access for an organization repository.
+- [ ] The repository visibility and GitHub plan support the required environment features.
+
+## Target configuration
+
+| Environment | DEPLOY_TARGET | SERVICE_URL | HEALTHCHECK_PATH | Required secret names only |
+|---|---|---|---|---|
+| staging | staging | ______________________________ | /health | DEPLOY_TOKEN or none |
+| production-like | production-like | ______________________________ | /health | DEPLOY_TOKEN or none |
+
+## Secret handling
+
+- [ ] No credential value appears in this worksheet.
+- [ ] No credential value appears in a workflow file or repository documentation.
+- [ ] Each stored secret belongs to its named target.
+- [ ] Staging and production-like credentials are not reused across targets.
+- [ ] A secret is omitted when the target does not require one.
+
+## Verification
+
+- [ ] The environment name is exactly "staging".
+- [ ] The environment name is exactly "production-like".
+- [ ] Both environments use the same required variable names.
+- [ ] "DEPLOY_TARGET" has the correct target-specific value in each environment.
+- [ ] "SERVICE_URL" points to the intended isolated target in each environment.
+- [ ] "HEALTHCHECK_PATH" matches the application endpoint expected for that target.
+- [ ] Required secret names are present, but their values are not documented.
+- [ ] I reopened each environment and compared its visible configuration with this record.
+
+Configuration notes:
+________________________________________________________________
+________________________________________________________________
+________________________________________________________________
+
+Verified course plan date: 2026-11-04

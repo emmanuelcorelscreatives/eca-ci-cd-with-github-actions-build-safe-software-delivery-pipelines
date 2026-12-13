@@ -1,0 +1,6 @@
+node_modules/
+reports/
+dist/
+release/
+retrieved/
+__pycache__/

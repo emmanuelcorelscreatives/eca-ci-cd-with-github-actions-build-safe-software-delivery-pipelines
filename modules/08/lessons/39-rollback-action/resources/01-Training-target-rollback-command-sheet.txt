@@ -1,0 +1,68 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 39: Rollback action
+Resource: Training-target rollback command sheet
+Purpose: Retrieve a selected GitHub Actions artifact and switch an Ubuntu training target to its verified, versioned release.
+
+Artifact layout for this example: app.tar.gz, app.tar.gz.sha256, and version.txt at the artifact root; version.txt also inside app.tar.gz. The checksum file must contain a sha256sum-format entry for app.tar.gz. The training target reads deployed files through $HOME/course-app/current. Use this on that target, with GitHub CLI authenticated for repository read access. Check the selected release’s runtime and configuration requirements against the target before the switch.
+
+Run in Bash on Ubuntu:
+
+set -euo pipefail
+read -r -p 'Repository (OWNER/REPO): ' REPO
+read -r -p 'Known-good run ID: ' RUN_ID
+read -r -p 'Artifact name: ' ARTIFACT_NAME
+read -r -p 'Expected version: ' VERSION
+[[ "$REPO" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]]
+[[ "$RUN_ID" =~ ^[0-9]+$ ]]
+[[ "$VERSION" =~ ^[A-Za-z0-9._-]+$ ]]
+test -n "$ARTIFACT_NAME"
+TARGET="$HOME/course-app"
+if [ -L "$TARGET/current" ]; then
+  readlink -f "$TARGET/current"
+  cat "$TARGET/current/version.txt"
+fi
+gh run view "$RUN_ID" -R "$REPO" --json conclusion,headSha,workflowName
+
+# Compare this run and commit with your known-good deployment record before continuing.
+WORK="$(mktemp -d)"
+gh run download "$RUN_ID" -R "$REPO" -n "$ARTIFACT_NAME" -D "$WORK"
+(cd "$WORK" && sha256sum -c app.tar.gz.sha256)
+test "$(cat "$WORK/version.txt")" = "$VERSION"
+tar -tzf "$WORK/app.tar.gz"
+
+# Continue only when the artifact fits this target's runtime and configuration.
+mkdir -p "$TARGET/releases"
+RELEASE="$TARGET/releases/$VERSION"
+test ! -L "$RELEASE"
+if [ -e "$RELEASE" ]; then
+  test -d "$RELEASE"
+  cmp "$WORK/app.tar.gz" "$RELEASE/app.tar.gz"
+  (cd "$RELEASE" && sha256sum -c app.tar.gz.sha256)
+  test "$(cat "$RELEASE/content/version.txt")" = "$VERSION"
+else
+  STAGED="$(mktemp -d "$TARGET/releases/.restore.XXXXXX")"
+  cp "$WORK/app.tar.gz" "$WORK/app.tar.gz.sha256" "$STAGED/"
+  mkdir "$STAGED/content"
+  tar --no-same-owner -xzf "$STAGED/app.tar.gz" -C "$STAGED/content"
+  test "$(cat "$STAGED/content/version.txt")" = "$VERSION"
+  mv -T "$STAGED" "$RELEASE"
+fi
+
+# Refuse to replace an ordinary current directory or a leftover next link.
+if [ -e "$TARGET/current" ] && [ ! -L "$TARGET/current" ]; then
+  printf 'current is not a symbolic link; stop.\n' >&2
+  exit 1
+fi
+test ! -e "$TARGET/current.next"
+test ! -L "$TARGET/current.next"
+ln -s "$RELEASE/content" "$TARGET/current.next"
+mv -Tf "$TARGET/current.next" "$TARGET/current"
+
+test "$(readlink -f "$TARGET/current")" = "$RELEASE/content"
+test "$(cat "$TARGET/current/version.txt")" = "$VERSION"
+readlink -f "$TARGET/current"
+cat "$TARGET/current/version.txt"
+(cd "$RELEASE" && sha256sum -c app.tar.gz.sha256)
+
+After the pointer check, use the target's established service-health and business smoke checks. Keep the selected run ID, commit, artifact name, version, and checksum result with the rollback record. Remove the temporary download directory when it is no longer needed.
+
+Verified course plan date: 2026-11-04

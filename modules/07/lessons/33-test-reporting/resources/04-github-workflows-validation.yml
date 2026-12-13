@@ -1,0 +1,47 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 33: Test reporting
+Resource: .github/workflows/validation.yml
+Purpose: Complete pull-request example that keeps a failed test visible while publishing its summary and retaining its diagnostics.
+
+name: Pull request validation
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Run tests
+        id: tests
+        shell: bash
+        run: |
+          mkdir -p reports
+          : > reports/test-output.txt
+          set -o pipefail
+          node --test --test-reporter=spec --test-reporter=junit --test-reporter-destination=stdout --test-reporter-destination=reports/test-results.xml test/total.test.cjs 2>&1 | tee reports/test-output.txt
+      - name: Write test summary
+        if: ${{ !cancelled() && steps.tests.outcome != 'skipped' }}
+        env:
+          TEST_OUTCOME: ${{ steps.tests.outcome }}
+        run: node scripts/write-test-summary.cjs
+      - name: Upload test diagnostics
+        if: ${{ !cancelled() && steps.tests.outcome != 'skipped' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          path: reports/
+          if-no-files-found: error
+
+
+Verified course plan date: 2026-11-04

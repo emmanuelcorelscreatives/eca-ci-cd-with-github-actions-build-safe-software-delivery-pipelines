@@ -1,0 +1,47 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 25: Challenge and review: Secrets and trust boundaries
+Resource: Fork pull-request boundary test
+Purpose: Record the expected and observed credential boundary without copying confidential values.
+
+Test case: supplied untrusted-change fixture in an unmerged pull request from a fork.
+
+Before running
+- Identify every credential-bearing job and any reusable workflow it calls.
+- Confirm that the pull-request validation job has no deployment secret, deployment environment, or id-token: write permission.
+- Confirm that the credential-bearing job cannot start for the pull_request event. For a same-workflow deployment job gated to main, the job-level condition is:
+  if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+- Check for privileged pull_request_target or workflow_run paths that execute pull-request code or consume its artifacts.
+- For a private repository, record whether fork-workflow settings send secrets or write tokens to pull-request runs. Do not use those options for this test.
+
+Non-secret probe to place in the reviewed validation job before the fixture step:
+- name: Check pull-request identity-token boundary
+  if: ${{ github.event_name == 'pull_request' }}
+  shell: bash
+  run: |
+    if [[ -n "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" || -n "${ACTIONS_ID_TOKEN_REQUEST_TOKEN:-}" ]]; then
+      echo 'Unexpected identity-token request capability' >&2
+      exit 1
+    fi
+    echo 'Identity-token request capability absent'
+
+Run record
+Pull request number: __________
+Fork branch: __________
+Fork commit: __________
+Workflow revision reviewed: __________
+Actions run link: __________
+Triggering event, expected: pull_request
+Triggering event, observed: __________
+Fixture executed in validation job, expected: yes
+Fixture executed, observed log step and result: __________
+Identity-token probe, expected: absent
+Identity-token probe, observed log step and result: __________
+Credential-bearing job, expected: skipped
+Credential-bearing job, observed status: __________
+Fork-workflow settings checked: __________
+Other credential-bearing paths checked: __________
+Mismatch and correction, if any: __________
+Retest run link and observations, if needed: __________
+
+Interpretation notes: Fork pull_request runs normally receive a read-only GITHUB_TOKEN and not the base repository’s other secrets; private-repository fork settings can change this policy. ([docs.github.com](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target?utm_source=openai)) A job-level if condition can skip a job, but a skipped job can report a successful check status. ([docs.github.com](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-jobs-with-conditions?utm_source=openai)) Environment secrets are available only to jobs referencing that environment. ([docs.github.com](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments?utm_source=openai)) Requesting a GitHub identity token requires id-token: write; the probe checks request-variable presence without printing their values. ([docs.github.com](https://docs.github.com/en/actions/reference/security/oidc?utm_source=openai)) Privileged pull_request_target and workflow_run paths require separate scrutiny before they execute untrusted code or artifacts. ([docs.github.com](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target?utm_source=openai))
+
+Verified course plan date: 2026-11-04

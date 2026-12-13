@@ -1,0 +1,19 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 6: Guided build: Workflow foundations
+Resource: Workflow-foundations run record
+Purpose: Keep the committed file and the specific successful pull-request run together for later comparison. ([docs.github.com](https://docs.github.com/en/repositories/working-with-files/managing-files/creating-new-files?utm_source=openai))
+
+Repository: ____________________
+Base branch: ____________________
+Pull-request branch: workflow-foundations
+Pull-request number or link: ____________________
+Latest pull-request branch commit, from Commits: ____________________
+Committed workflow file: .github/workflows/pr-validation.yml
+Latest Actions run link: ____________________
+Run event shown: ____________________
+Run completion and conclusion: ____________________
+Lint job completed successfully; npm run lint executed: Yes / No
+Test job completed successfully; npm test executed: Yes / No
+
+Keep the run link for the latest change, not an earlier passing run. If either command did not execute successfully, update the branch and record its new run instead.
+
+Verified course plan date: 2026-11-04

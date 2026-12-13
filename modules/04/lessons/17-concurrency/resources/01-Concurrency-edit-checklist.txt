@@ -1,0 +1,18 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 17: Concurrency
+Resource: Concurrency edit checklist
+Purpose: Apply and review the two concurrency rules without copying a deployment command.
+
+Pull-request validation: In a workflow triggered only by pull_request, place this block at the same indentation as on and jobs:
+concurrency:
+  group: pr-validation-${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+Target-changing release job: Place this block beneath the job that changes the production-like target, at the same indentation as that job’s runs-on key:
+    concurrency:
+      group: deploy-production-like
+      queue: max
+      cancel-in-progress: false
+
+Review: Confirm updates to one pull request share a group; different pull requests do not. Confirm every job that changes the same release target uses the identical fixed deployment group. Do not put a run identifier in that group. Check the Actions run list after genuinely overlapping pull-request updates; do not assume a cancellation occurred when the earlier run had already finished. A fixed group permits one matching job at a time, and job-level concurrency leaves other jobs outside that group able to proceed. ([docs.github.com](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency?trk=article-ssr-frontend-pulse_little-text-block)) With queue: max, up to 100 attempts can wait; queue position does not guarantee dispatch order, and queue: max cannot be combined with cancel-in-progress: true. ([docs.github.com](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax?utm_source=openai)) GitHub’s Preview and Actions views provide the file-edit review and run history used in the walkthrough. ([docs.github.com](https://docs.github.com/en/repositories/working-with-files/managing-files/editing-files?authuser=0))
+
+Verified course plan date: 2026-11-04

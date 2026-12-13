@@ -1,0 +1,19 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 31: Challenge and review: Environments and approvals
+Resource: Read-only review commands
+Purpose: Retrieve the run’s recorded review decisions and environment-filtered deployment records without changing a deployment.
+
+Bash; replace the first two example values with your repository and workflow-run number before use. GitHub CLI must be authenticated for the repository.
+
+gh auth status
+export GH_REPO=YOUR_OWNER/YOUR_REPOSITORY
+export RUN_ID=YOUR_RUN_ID
+
+gh api "repos/{owner}/{repo}/actions/runs/$RUN_ID/approvals" --jq '.[] | {environment: [.environments[].name], decision: .state, reviewer: .user.login, comment: .comment}'
+
+gh api "repos/{owner}/{repo}/deployments" -X GET -f environment=staging --jq '.[] | {id, environment, sha, ref, created_at}'
+
+gh api "repos/{owner}/{repo}/deployments" -X GET -f environment=production-like --jq '.[] | {id, environment, sha, ref, created_at}'
+
+Compare returned entries with the selected workflow run and its logs. An empty review list does not establish approval. An empty deployment list does not establish that a target is empty; check the workflow configuration and target evidence separately.
+
+Verified course plan date: 2026-11-04

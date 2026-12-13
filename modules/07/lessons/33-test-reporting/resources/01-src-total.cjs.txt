@@ -1,0 +1,12 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 33: Test reporting
+Resource: src/total.cjs
+Purpose: Small application function with the deliberate delivery-fee defect used in the demonstration.
+
+function total(prices, deliveryFee = 0) {
+  return prices.reduce((sum, price) => sum + price, 0);
+}
+
+module.exports = { total };
+
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,24 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 18: Guided build: Workflow reuse and matrices
+Resource: .github/actions/prepare-node/action.yml
+Purpose: Local composite action for the repeated Node setup and clean dependency installation.
+
+name: Prepare Node dependencies
+description: Set up the requested Node version and install locked dependencies
+inputs:
+  node-version:
+    description: Node version to install
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Set up Node
+      uses: actions/setup-node@v7
+      with:
+        node-version: ${{ inputs.node-version }}
+        package-manager-cache: false
+    - name: Install dependencies
+      shell: bash
+      run: npm ci
+
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,29 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 7: Challenge and review: Workflow foundations
+Resource: Broken-change fixture
+Purpose: Provides the initial controlled failure and its clearer revision for an application whose existing test script runs Node.js test discovery.
+
+File: test/broken-change.test.cjs
+
+Initial version:
+const test = require('node:test');
+const assert = require('node:assert/strict');
+
+test('check', () => {
+  assert.equal(2 + 2, 5);
+});
+
+Revised version for the second commit:
+const test = require('node:test');
+const assert = require('node:assert/strict');
+
+test('broken-change fixture: deliberately wrong total', () => {
+  assert.equal(
+    2 + 2,
+    5,
+    'fixture compares 4 with deliberately wrong expected value 5'
+  );
+});
+
+Use the existing test command. If it selects a narrower set of files, place the fixture where that command already looks; do not replace the test command or add an unconditional failing workflow step.
+
+Verified course plan date: 2026-11-04

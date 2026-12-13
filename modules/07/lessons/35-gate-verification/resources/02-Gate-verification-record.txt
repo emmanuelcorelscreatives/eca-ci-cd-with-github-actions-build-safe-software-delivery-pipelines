@@ -1,0 +1,24 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 35: Gate verification
+Resource: Gate verification record
+Purpose: Capture a prediction and the evidence from one actual pull-request run.
+
+Pull request: __________
+Branch: __________
+Commit: __________
+Workflow run: __________
+
+Before running
+Predicted gate state: __________
+Predicted promotion state: __________
+
+After the run finishes
+Did the gate log contain "Fixture: blocking gate failure"? __________
+Observed gate state: __________
+Observed promotion state: __________
+Did the promotion step execute? __________
+
+Conclusion: The gate __________, and the downstream promotion job __________.
+
+If the observation differs from the prediction, inspect the workflow file used by this run, especially "exit 1", "needs: gate", and any condition on the promotion job.
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,7 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 3: Runners
+Resource: Pull-request runner decision worksheet
+Purpose: Apply the runner choice to each check job in a workflow.
+
+For each pull-request check job, record: (1) the job name and its runs-on value; (2) the operating system or special hardware the check actually requires; (3) whether GitHub hosts the runner or your team maintains it; (4) whether a fresh machine is provided for each job; (5) what networks and services code in the job could reach. If considering self-hosted, also name who maintains its operating system and tools, how the machine is cleaned between jobs, and why a GitHub-hosted runner will not meet the check’s needs. Example decision for an ordinary Ubuntu check: use runs-on: ubuntu-24.04. Reason: no special hardware or internal-network access is required, and a fresh GitHub-hosted runner avoids operating a persistent check machine.
+
+Verified course plan date: 2026-11-04

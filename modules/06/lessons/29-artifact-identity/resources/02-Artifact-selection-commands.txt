@@ -1,0 +1,14 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 29: Artifact identity
+Resource: Artifact-selection commands
+Purpose: Find the source run’s artifact ID and archive digest without choosing an artifact by its name alone.
+
+Authenticate GitHub CLI for your repository, then run:
+
+read -rp "Repository (OWNER/REPO): " REPO
+read -rp "Source run ID: " SOURCE_RUN_ID
+gh run view "$SOURCE_RUN_ID" -R "$REPO" --json headSha,conclusion,jobs --jq '{headSha,conclusion,jobs:[.jobs[] | {name,conclusion}]}'
+gh api "repos/$REPO/actions/runs/$SOURCE_RUN_ID/artifacts" --jq '.artifacts[] | {id,name,digest,expired,head_sha:.workflow_run.head_sha}'
+
+Select an unexpired release artifact only after checking the run’s validation jobs. Take the expected release-file checksum from that build’s recorded receipt.
+
+Verified course plan date: 2026-11-04

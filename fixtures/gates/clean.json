@@ -1,0 +1,16 @@
+{
+  "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "artifact": "release-123-1-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "tests": {
+    "status": "success",
+    "report": true,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+  },
+  "security": {
+    "status": "success",
+    "findings": []
+  }
+}

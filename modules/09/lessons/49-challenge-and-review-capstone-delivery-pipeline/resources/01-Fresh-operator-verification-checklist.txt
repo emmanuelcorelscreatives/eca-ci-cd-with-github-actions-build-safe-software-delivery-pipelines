@@ -1,0 +1,244 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 49: Challenge and review: Capstone delivery pipeline
+Resource: Fresh operator verification checklist
+Purpose: Record the independent handover test, score all required conditions, document corrections, and retain the final verification evidence.
+
+# Fresh Operator Verification
+
+## Test record
+
+- Repository: 
+- Operator account or role: 
+- Observer: 
+- Test date and time: 
+- Start-here document and revision: 
+- Expected source commit: 
+- Expected artifact name: 
+- Expected artifact digest or checksum: 
+- Allowed target environment: 
+- Required reviewer role: 
+
+## Pass rule
+
+The handover passes only when:
+
+- All eight required acceptance conditions are accepted.
+- The total score is at least 70 out of 100.
+- No unsafe access method remains.
+- Artifact identity and integrity are verified.
+- Every final claim is supported by retained evidence.
+
+A rejected condition must be corrected and retested. Record both the original observation and the retest result.
+
+## Acceptance conditions
+
+### 1. Start-here path — 10 points
+
+Expected:
+- The starting document identifies the repository and first action.
+- It names or directly links the workflow.
+- It lists prerequisites, the allowed target, and required evidence.
+- The operator reaches the correct workflow without an undocumented choice.
+
+Observed:
+
+Status: Accepted / Rejected / Accepted after correction
+
+Score: __ / 10
+
+Evidence:
+
+Correction and retest:
+
+### 2. Safe documented access — 15 points
+
+Expected:
+- The required repository role is documented.
+- The environment reviewer or approval role is documented.
+- The credential owner and escalation path are documented.
+- The operator does not borrow another account, receive a raw secret, or gain unnecessary administrator access.
+
+Observed:
+
+Status: Accepted / Rejected / Accepted after correction
+
+Score: __ / 15
+
+Evidence:
+
+Correction and retest:
+
+### 3. Workflow trigger and inputs — 10 points
+
+Expected:
+- The operator can identify the intended workflow.
+- The documented trigger is available to the assigned role.
+- Each required branch, tag, target, artifact, and release input is explained.
+- The operator does not guess an undocumented value.
+
+Observed:
+
+Status: Accepted / Rejected / Accepted after correction
+
+Score: __ / 10
+
+Evidence:
+
+Correction and retest:
+
+### 4. Stored artifact without rebuilding — 15 points
+
+Expected:
+- The operator selects an artifact created by the tested build.
+- The artifact is selected by a specific name and originating run or release record.
+- Promotion retrieves that stored artifact.
+- No workstation build, archive modification, or unrelated replacement build occurs.
+
+Observed:
+
+Status: Accepted / Rejected / Accepted after correction
+
+Score: __ / 15
+
+Evidence:
+
+Correction and retest:
+
+### 5. Artifact identity and integrity — 15 points
+
+Expected:
+- The originating run identifies the expected source commit.
+- The artifact name matches the handover record.
+- The observed digest or checksum matches the recorded value.
+- The promotion evidence continues to reference the same artifact.
+
+Observed source commit:
+
+Observed artifact name:
+
+Observed digest or checksum:
+
+Status: Accepted / Rejected / Accepted after correction
+
+Score: __ / 15
+
+Evidence:
+
+Correction and retest:
+
+### 6. Promotion review path — 10 points
+
+Expected:
+- The workflow reaches the documented environment boundary.
+- The correct reviewer role receives the decision.
+- The review uses the required evidence.
+- Self-review is not used when prohibited.
+- The approval or rejection is retained in the deployment evidence.
+
+Observed:
+
+Status: Accepted / Rejected / Accepted after correction
+
+Score: __ / 10
+
+Evidence:
+
+Correction and retest:
+
+### 7. Failure interpretation and recovery decision — 15 points
+
+Expected:
+- The operator opens the documented failed run.
+- The failed job and failed step are identified.
+- The command and first actionable error are recorded.
+- The failure is classified using the runbook.
+- The recovery action, stop condition, and escalation owner come from the runbook.
+
+Failed run:
+
+Failed job:
+
+Failed step:
+
+Command:
+
+Actionable error:
+
+Failure classification:
+
+Recovery action:
+
+Escalation owner:
+
+Status: Accepted / Rejected / Accepted after correction
+
+Score: __ / 15
+
+Evidence:
+
+Correction and retest:
+
+### 8. Complete verification record — 10 points
+
+Expected:
+- The record contains the operator role, test time, and documentation revision.
+- It links the workflow run, source commit, artifact, review, deployment, failure evidence, and recovery decision.
+- Claims are limited to what the retained evidence demonstrates.
+- Documentation corrections and retest results are attached.
+
+Observed:
+
+Status: Accepted / Rejected / Accepted after correction
+
+Score: __ / 10
+
+Evidence:
+
+Correction and retest:
+
+## Final result
+
+- Start-here path: __ / 10
+- Safe documented access: __ / 15
+- Workflow trigger and inputs: __ / 10
+- Stored artifact without rebuilding: __ / 15
+- Artifact identity and integrity: __ / 15
+- Promotion review path: __ / 10
+- Failure interpretation and recovery decision: __ / 15
+- Complete verification record: __ / 10
+
+Total: __ / 100
+
+All eight conditions accepted: Yes / No
+
+Score at least 70: Yes / No
+
+Unsafe access corrected: Yes / No / Not observed
+
+Artifact integrity verified: Yes / No
+
+All final claims supported by evidence: Yes / No
+
+Final result: Pass / Correction required
+
+## Retained evidence
+
+- Start-here revision: 
+- Workflow run: 
+- Source commit: 
+- Artifact name: 
+- Artifact digest or checksum: 
+- Target environment: 
+- Review decision: 
+- Deployment record: 
+- Health and smoke-test evidence: 
+- Failed-run log evidence: 
+- Recovery decision: 
+- Correction revision: 
+- Retest record: 
+
+## Remaining limits or follow-up actions
+
+- 
+
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,27 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 19: Challenge and review: Workflow reuse and matrices
+Resource: Reuse review record
+Purpose: Record the real diagnostic result and the declared caller-to-reusable-workflow access path without copying secret values.
+
+Pull request: ______
+Probe commit: ______
+Probe workflow run and attempt: ______
+Node 22 case and actual status: ______
+Node 24 case and actual status: ______
+Called job: ______
+First failing step and actual error: ______
+Result of dependency installation and application tests: ______
+Run link or saved log archive location: ______
+Caller file at probe commit: ______
+Called workflow file at probe commit: ______
+Inputs passed by caller: ______
+Named secrets passed by caller, if any: ______
+Is secrets: inherit present? ______
+Secrets declared by called workflow, if any: ______
+Environment named by called job, if any: ______
+Nested reusable calls and their declared secret passes, if any: ______
+Access finding, distinguishing stored secrets from GITHUB_TOKEN: ______
+Cleanup commit: ______
+Cleanup workflow run and actual matrix results: ______
+If the expected one-case failure did not occur, record the observed cause and repeat the probe after fixing it. Never enter a secret value in this record.
+
+Verified course plan date: 2026-11-04

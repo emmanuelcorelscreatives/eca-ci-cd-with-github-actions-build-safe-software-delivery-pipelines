@@ -1,0 +1,22 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 36: Guided build: Security and quality gates
+Resource: Candidate run evidence sheet
+Purpose: Keep the candidate, gate conclusions, diagnostic files, and recorded target state together for comparison.
+
+Production-like environment, latest successful deployment before run: ____________________
+Its commit and recorded version, if present: ____________________
+Candidate branch: ____________________
+Candidate full commit identifier: ____________________
+GitHub Actions workflow run address or run number: ____________________
+security_scan conclusion: ____________________
+Audit report produced? __________ Finding or command error, if applicable: ____________________
+quality_gate conclusion: ____________________
+Failed command and test name: ____________________
+Quality evidence artifact name: ____________________
+Report and log agree on the failure? ____________________
+deploy_staging conclusion: ____________________
+promote conclusion: ____________________
+Production-like latest successful deployment after run: ____________________
+Candidate deployment record present in history? ____________________
+Keep the actual run and downloaded diagnostic evidence with this sheet.
+
+Verified course plan date: 2026-11-04

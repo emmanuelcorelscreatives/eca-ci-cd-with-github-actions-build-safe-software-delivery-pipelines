@@ -1,0 +1,34 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 13: Challenge and review: Build artifacts and caching
+Resource: Artifact and cache challenge record
+Purpose: Capture the evidence needed to review the reference run and the cache-test run.
+
+Repository: ______
+Reference run number and link: ______
+Reference run commit: ______
+Commit checked out by validation: ______
+Validation steps and results: installation ______; lint ______; tests ______
+Commit checked out by build: ______
+Build prerequisite and result: ______
+Artifact name: ______
+Source-commit record inside build output: ______
+Checksum filename and verification command: ______
+Deliverable checksum result: ______
+
+Cache-test run number and link: ______
+Cache-test run commit: ______
+Cache message: ______
+Exact hit observed? yes / no
+Installation result: ______
+Lint result: ______
+Test result: ______
+Build result and artifact name: ______
+Source-commit record: ______
+Checksum result, if downloaded: ______
+
+Expected: both jobs use the recorded source commit; validation succeeds before build; the artifact belongs to that run; its downloaded deliverable passes its own checksum check. On an observed cache hit, installation, lint, and tests still execute.
+Observed differences: ______
+Correction made, if needed: ______
+Fresh run checked after correction: ______
+Final conclusion, restricted to observed evidence: ______
+
+Verified course plan date: 2026-11-04

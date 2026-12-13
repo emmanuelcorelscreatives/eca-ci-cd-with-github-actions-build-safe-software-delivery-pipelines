@@ -1,0 +1,26 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 21: Federated identity
+Resource: aws-trust-policy.json
+Purpose: Restrict the AWS training role to the exact GitHub audience and subject observed in the claims workflow.
+
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": {
+        "Federated": "arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com"
+      },
+      "Action": "sts:AssumeRoleWithWebIdentity",
+      "Condition": {
+        "StringEquals": {
+          "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
+          "token.actions.githubusercontent.com:sub": "PASTE_THE_EXACT_SUB_FROM_THE_MAIN_BRANCH_CLAIMS_RUN"
+        }
+      }
+    }
+  ]
+}
+
+Replace "123456789012" with the training AWS account ID. Replace "PASTE_THE_EXACT_SUB_FROM_THE_MAIN_BRANCH_CLAIMS_RUN" with the complete subject value printed by the claims workflow. Preserve immutable owner and repository IDs if they appear. Do not replace the exact subject with a repository-wide wildcard.
+
+Verified course plan date: 2026-11-04

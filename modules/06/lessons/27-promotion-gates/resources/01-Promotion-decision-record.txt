@@ -1,0 +1,35 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 27: Promotion gates
+Resource: Promotion decision record
+Purpose: Copy into a release record and fill only from the candidate's actual runs and an authorized review.
+
+# Promotion decision
+
+Proposed target: [staging or production-like]
+Source commit used for release build: [full commit ID]
+Build run: [run link]
+Artifact name: [exact stored name]
+Artifact checksum: [recorded checksum]
+
+## Technical prerequisites
+Required test jobs and supported environments: [list each]
+Test results and run links: [one completed result and link per required job]
+Release build result and run link: [completed result and link]
+Tested source matches artifact's recorded source: [yes/no; explain any difference]
+Evidence verdict: [READY FOR REVIEW or HOLD]
+Reason for hold, if applicable: [reason]
+
+## Release review
+Designated release reviewer: [authorized person or role]
+Decision: PENDING
+Decision time: [fill from actual review]
+Review record link: [link to actual recorded decision]
+Artifact reviewed: [exact artifact identity]
+Target reviewed: [exact environment]
+Review note: [what was assessed and why approval was granted or rejected]
+
+## Promotion verdict
+HOLD until every required test and the build have completed successfully, the artifact is tied to the tested source, and the designated reviewer has recorded an approval for this artifact and target. A missing or rejected decision means HOLD.
+
+GitHub Actions job dependencies normally require prerequisite jobs to succeed before the dependent job runs. ([docs.github.com](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax?ref=cloud-tech-simplified&utm_source=openai)) The workflow-run graph shows jobs and their statuses. ([docs.github.com](https://docs.github.com/en/actions/how-tos/monitor-workflows/use-the-visualization-graph?utm_source=openai)) A workflow artifact's digest can be found in the upload job's output or the run interface. ([docs.github.com](https://docs.github.com/en/actions/tutorials/store-and-share-data?utm_source=openai)) Pull-request workflows can test a temporary merge commit, so identify the code actually tested. ([docs.github.com](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows?ref=content.mainawycliffe.dev&utm_source=openai)) Pull-request review and deployment review are distinct actions. ([docs.github.com](https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/approving-a-pull-request-with-required-reviews?utm_source=openai))
+
+Verified course plan date: 2026-11-04

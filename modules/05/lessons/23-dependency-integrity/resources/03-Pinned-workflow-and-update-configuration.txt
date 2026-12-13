@@ -1,0 +1,31 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 23: Dependency integrity
+Resource: Pinned workflow and update configuration
+Purpose: Provide reusable examples of full action pins and weekly GitHub Actions update proposals.
+
+# Unverified example pins, not approved for execution. Complete the provenance
+# worksheet before using these hashes; do not infer validity from their length.
+# .github/workflows/pr-validation.yml excerpt
+
+steps:
+  - name: Check out repository
+    uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+  - name: Set up Node.js
+    uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+    with:
+      node-version-file: .nvmrc
+      cache: npm
+
+# The course .nvmrc contains 24. This excerpt retains explicit npm caching;
+# a zero-dependency offline lab does not demonstrate a cache hit.
+
+# .github/dependabot.yml
+
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+
+Verified course plan date: 2026-11-04

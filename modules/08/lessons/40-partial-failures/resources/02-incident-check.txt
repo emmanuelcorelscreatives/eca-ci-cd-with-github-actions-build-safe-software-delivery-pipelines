@@ -1,0 +1,25 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 40: Partial failures
+Resource: incident-check.txt
+Purpose: Separate observed partial-deployment state from an unsupported recovery assumption.
+
+EXAMPLE OBSERVATIONS
+Application versions: New writer made a change; one instance remains old.
+Schema: review_note column added and migration committed.
+Stored records: Order 101 has held_for_review; order 102 has pending.
+Health probe: Database SELECT 1 returned ok.
+Representative old-version reads: Order 102 succeeds; order 101 rejects held_for_review.
+Classification: Rollout interrupted; some reads work, but restoring only old code would leave order 101 unreadable.
+
+FOR YOUR OWN INTERRUPTION
+Versions on each instance: ____________________
+Instances accepting traffic: ____________________
+Committed schema changes: ____________________
+Committed data changes and affected records: ____________________
+Work still in progress or not yet checked: ____________________
+Health-probe result and what it actually tested: ____________________
+Representative business-operation results: ____________________
+Old version compatible with current schema and data? ____________________
+Evidence still needed before classifying recovery: ____________________
+Classification supported by those observations: ____________________
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,45 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 18: Guided build: Workflow reuse and matrices
+Resource: .github/workflows/reusable-checks.yml
+Purpose: Called workflow with a declared input and output, separate lint and test logs, and read-only repository access.
+
+name: Shared checks
+on:
+  workflow_call:
+    inputs:
+      node-version:
+        description: Node version to check
+        required: true
+        type: string
+    outputs:
+      check_result:
+        description: Passed after lint and tests complete
+        value: ${{ jobs.validate.outputs.check_result }}
+jobs:
+  validate:
+    name: Lint and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      check_result: ${{ steps.status.outputs.check_result }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Prepare Node dependencies
+        uses: ./.github/actions/prepare-node
+        with:
+          node-version: ${{ inputs.node-version }}
+      - name: Lint
+        run: npm run lint
+      - name: Test
+        run: npm test
+      - name: Mark checks passed
+        id: status
+        shell: bash
+        run: echo 'check_result=passed' >> "$GITHUB_OUTPUT"
+
+
+Verified course plan date: 2026-11-04

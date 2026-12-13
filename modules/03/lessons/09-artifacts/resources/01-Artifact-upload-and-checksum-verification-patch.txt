@@ -1,0 +1,41 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 9: Artifacts
+Resource: Artifact upload and checksum verification patch
+Purpose: Add versioned packaging, artifact upload, clean retrieval, and checksum comparison to the existing workflow.
+
+# Add these steps to the existing build job after the build creates dist/.
+- name: Package versioned deliverable
+  shell: bash
+  run: |
+    mkdir -p release
+    tar -czf "release/course-app-${GITHUB_SHA}.tar.gz" -C dist .
+    (
+      cd release
+      sha256sum "course-app-${GITHUB_SHA}.tar.gz" > "course-app-${GITHUB_SHA}.tar.gz.sha256"
+    )
+
+- name: Upload versioned deliverable
+  uses: actions/upload-artifact@v7
+  with:
+    name: course-app-${{ github.sha }}
+    path: release/
+    if-no-files-found: error
+
+# Add this as a sibling job under jobs.
+# Replace build in needs if the existing build job has a different identifier.
+verify_artifact:
+  name: Retrieve and compare artifact
+  needs: build
+  runs-on: ubuntu-latest
+  steps:
+    - name: Download versioned deliverable
+      uses: actions/download-artifact@v8
+      with:
+        name: course-app-${{ github.sha }}
+        path: retrieved
+
+    - name: Compare deliverable checksum
+      shell: bash
+      working-directory: retrieved
+      run: sha256sum -c "course-app-${GITHUB_SHA}.tar.gz.sha256"
+
+Verified course plan date: 2026-11-04

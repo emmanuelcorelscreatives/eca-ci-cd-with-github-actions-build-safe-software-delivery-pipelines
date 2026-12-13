@@ -1,0 +1,18 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 33: Test reporting
+Resource: test/total.test.cjs
+Purpose: One passing test and one deliberately failing test with a specific expected and actual value.
+
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const { total } = require('../src/total.cjs');
+
+test('adds item prices', () => {
+  assert.equal(total([3, 4]), 7);
+});
+
+test('includes delivery fee', () => {
+  assert.equal(total([3, 4], 1), 8);
+});
+
+
+Verified course plan date: 2026-11-04

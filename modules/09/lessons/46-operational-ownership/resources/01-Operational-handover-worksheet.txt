@@ -1,0 +1,41 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 46: Operational ownership
+Resource: Operational handover worksheet
+Purpose: A repository-ready structure for assigning pipeline access, upkeep, and initial failure response.
+
+# Pipeline operations handover
+
+Complete the contact routes and checked-in recovery-guide path before proposing this file for review. Keep credentials out of this document.
+
+## Ownership
+- Failed-run triage owner: release operations rotation — replace with the actual team or rotation and contact route.
+- Backup for access or configuration problems: repository administrator — replace with the actual contact route.
+- Incident reporting location: [team incident channel or issue process].
+- Promotion decision owner: [designated release decision-maker or reviewer team].
+
+## Access needed
+- Inspect runs and logs: repository Read access. ([docs.github.com](https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization?utm_source=openai))
+- Re-run a workflow when justified: repository Write access. A re-run uses the original event’s commit and ref. ([docs.github.com](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs?tool=webui&utm_source=openai))
+- Change repository access: repository Admin access; check "Settings" → "Collaborators & teams". ([docs.github.com](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/managing-teams-and-people-with-access-to-your-repository?azure-portal=true&utm_source=openai))
+- Configure an environment in an organization repository: repository Admin access; check "Settings" → "Environments". ([docs.github.com](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments?trk=article-ssr-frontend-pulse_little-text-block&utm_source=openai))
+- Review a protected deployment: confirm the designated reviewer or team and their repository access in the environment configuration. ([docs.github.com](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments?utm_source=openai))
+- Inspect workflow-token permissions: read the applicable file under `.github/workflows`; do not copy its permission settings into this page. ([docs.github.com](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax?utm_source=openai))
+- Credential or federated-trust maintenance owner: [administrator or platform team and contact route]. Record the configuration location, not a credential value.
+
+## Routine maintenance
+- Weekly, release operations owner: review proposed action updates, their action references, and the project’s recorded pinning decision; merge only through normal review and checks.
+- Monthly, application maintainer: review checked-in toolchain and dependency-version files; propose changes through a reviewed pull request and check validation.
+- Monthly, runner owner: check the team’s runner-image assumptions, or, for self-hosted runners, patching, capacity, and unhealthy-runner response.
+- Monthly and whenever someone changes roles, repository administrator: review operator and reviewer access.
+- Monthly, release operations owner: open this document’s recovery-guide link and confirm it still reaches the checked-in guide.
+
+## First response to a failed or stalled run
+1. Open the run from the repository’s "Actions" tab. Record its link, commit, workflow, environment if applicable, and first failing job and step.
+2. Read the failing command and message. Classify the point of failure: validation, build, deployment, verification, runner or access, or waiting review.
+3. For a suspected temporary interruption, record why before choosing "Re-run jobs". Check the result on the original commit; use a new validated run for a code fix.
+4. For a repeatable code failure, report the failing step and run link to the application maintainer. For a runner or access problem, contact its named owner. For a waiting review, contact the designated reviewer; do not remove the gate.
+5. If deployment started and the service is unhealthy, stop promotion and follow the checked-in recovery guide: [replace with the actual repository path]. Preserve the run link and decision record.
+
+## Handover check
+Before merging, ask a second operator to locate a run, find its failing step, reach the responsible team, and open the recovery guide using this document. Confirm that no step requires a shared account or a credential pasted into the repository.
+
+Verified course plan date: 2026-11-04

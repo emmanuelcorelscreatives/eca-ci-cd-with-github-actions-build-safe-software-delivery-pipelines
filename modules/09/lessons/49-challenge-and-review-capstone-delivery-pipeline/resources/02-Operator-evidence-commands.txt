@@ -1,0 +1,37 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 49: Challenge and review: Capstone delivery pipeline
+Resource: Operator evidence commands
+Purpose: Provide optional GitHub and checksum commands for retrieving the exact run, artifact, failed logs, and local integrity result used in the verification record.
+
+Replace each uppercase placeholder with the exact value from the handover record. Do not use an unqualified latest artifact when verifying a specific release.
+
+Open a specific workflow run in the browser:
+
+gh run view RUN_ID --web
+
+View only failed-step logs from a run:
+
+gh run view RUN_ID --log-failed
+
+Download a specific artifact from a specific run:
+
+gh run download RUN_ID -n ARTIFACT_NAME -D verification-artifact
+
+Watch an active run and return a failing exit status if the run fails:
+
+gh run watch RUN_ID --compact --exit-status
+
+Calculate a SHA-256 checksum on macOS:
+
+shasum -a 256 "verification-artifact/PACKAGE_FILE"
+
+Calculate a SHA-256 checksum on Linux when sha256sum is available:
+
+sha256sum "verification-artifact/PACKAGE_FILE"
+
+Calculate a SHA-256 checksum in Windows PowerShell:
+
+Get-FileHash -Algorithm SHA256 ".\verification-artifact\PACKAGE_FILE"
+
+Record the observed result next to the checksum or digest stored in the release evidence. A mismatch stops promotion; do not replace or rebuild the package during the verification test.
+
+Verified course plan date: 2026-11-04

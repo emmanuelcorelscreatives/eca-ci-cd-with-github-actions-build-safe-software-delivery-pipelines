@@ -1,0 +1,11 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 32: Security scans
+Resource: audit-reference.txt
+Purpose: Concise factual reference for interpreting the command and finding its output.
+
+npm ci requires an existing package-lock.json and fails rather than updating it when the lockfile and package.json disagree. ([docs.npmjs.com](https://docs.npmjs.com/cli/commands/npm-ci/?utm_source=openai))
+npm audit requests known-vulnerability information from the configured registry. With --audit-level=high, the threshold changes the command's failure status, not which findings appear in its report. ([docs.npmjs.com](https://docs.npmjs.com/cli/commands/npm-audit/?utm_source=openai))
+The --omit=dev option omits development dependencies from the audit request. ([docs.npmjs.com](https://docs.npmjs.com/cli/commands/npm-audit/?utm_source=openai))
+Audit-report fields can include severity, affected package, dependency path, patched version, and advisory information. ([docs.npmjs.com](https://docs.npmjs.com/about-audit-reports/?utm_source=openai))
+GitHub's pull-request Checks tab shows validations; an Actions run's job log identifies its steps and lets you inspect a failed step. ([docs.github.com](https://docs.github.com/en/enterprise-cloud%40latest/pull-requests/reference/status-checks?utm_source=openai))
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,71 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 24: Guided build: Secrets and trust boundaries
+Resource: Trust-boundary review worksheet
+Purpose: Record each job’s entry path, permissions, credentials, untrusted inputs, and release effect beside the workflow change.
+
+# Trust-boundary review
+
+Workflow file: .github/workflows/delivery.yml (replace with the repository’s actual path)
+Review commit: __________
+
+| Job | Events and dependency path | Code, artifact, or input consumed | GITHUB_TOKEN permissions | Other credentials and where supplied | Possible release effect |
+| --- | --- | --- | --- | --- | --- |
+| checks | pull_request or main push | Proposed source, lockfile, project scripts; inspect any reusable caller | contents: read; other permissions none unless documented | No deployment credential | No release action |
+| package | Main push; needs checks | Source at this run’s commit; build inputs | contents: read if no additional API access is needed | No deployment credential | Produces a deliverable; cannot deploy |
+| deploy_staging | Main push; needs package | Identify exact build output and source run | Record only permissions used by existing deployment | Name secret source or identity-token path; never record a value | Record destination and capability |
+| promote | Main push; needs deploy_staging | Identify exact stored build and promotion input | Record only permissions used by existing promotion | Name credential source; never record a value | Record destination and capability |
+
+Workflow edits to check against the existing file:
+
+```yaml
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    # Keep the existing runner and check steps.
+    steps:
+      # On the existing checkout step, retain its already-reviewed action ref.
+      # Set with.persist-credentials to false when authenticated Git is not needed.
+
+  package:
+    needs: checks
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    permissions:
+      contents: read
+    # Keep the existing build and artifact steps.
+
+  deploy_staging:
+    needs: package
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    # Specify only permissions required by the existing deployment mechanism.
+    # Keep existing environment and deployment steps.
+
+  promote:
+    needs: deploy_staging
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    # Specify only permissions required by the existing promotion mechanism.
+    # Keep existing environment and promotion steps.
+```
+
+The YAML above is a review pattern, not a replacement for a complete workflow: retain each existing job’s runner, action refs, commands, and required steps. If checks comprises multiple jobs, preserve every required dependency. Add `id-token: write` only to a job that actually requests an identity token. Do not copy the comments in place of real steps.
+
+Inspection points: workflow-level and job-level `permissions`; `secrets:` and `secrets: inherit`; checkout `ref:` and `persist-credentials`; `pull_request_target` and `workflow_run`; artifact downloads and their originating runs; direct `${{ github.event.pull_request.title }}` or other untrusted expressions inside `run:`; repository fork pull-request and workflow-permission settings.
+
+Repository settings observed: __________
+Who can update the release branch, and how is that enforced? __________
+Deployment credential source and target-side restrictions: __________
+Remaining assumptions or follow-up decisions: __________
+
+Local review commands:
+
+```sh
+git diff --check
+git diff -- .github/workflows docs/trust-boundary-review.md
+```
+
+Verified course plan date: 2026-11-04

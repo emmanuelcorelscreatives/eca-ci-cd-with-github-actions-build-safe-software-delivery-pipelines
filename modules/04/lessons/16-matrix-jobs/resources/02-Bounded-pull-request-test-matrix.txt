@@ -1,0 +1,45 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 16: Matrix jobs
+Resource: Bounded pull-request test matrix
+Purpose: Complete example workflow, with an optional temporary failure-inspection step.
+
+Save as .github/workflows/matrix-tests.yml in a Node application with a committed package-lock.json and an npm test script:
+
+name: Supported tests
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test / ${{ matrix.os }} / Node ${{ matrix.node }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+        node: [22, 24]
+        exclude:
+          - os: windows-2022
+            node: 22
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm test
+
+Optional inspection exercise: temporarily append these lines after the final npm test step, commit them to the pull-request branch, inspect the resulting job logs, and then remove them:
+
+      - name: Matrix failure drill
+        if: ${{ matrix.os == 'windows-2022' && matrix.node == 24 }}
+        run: node -e "throw new Error('Matrix drill: Windows 2022 / Node 24')"
+
+GitHub documents matrix expansion and exclusions. ([docs.github.com](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations?utm_source=openai)) GitHub documents fail-fast behavior and named jobs. ([docs.github.com](https://docs.github.com/en/actions/reference/workflows-and-actions/contexts?utm_source=openai)) The action maintainers document the shown checkout and setup-node versions and the setup-node inputs. ([github.com](https://github.com/actions/checkout/blob/main/README.md?plain=1&utm_source=openai)) GitHub lists the two runner labels and explains how to inspect individual job logs. ([docs.github.com](https://docs.github.com/en/enterprise-cloud%40latest/actions/reference/runners/github-hosted-runners?utm_source=openai))
+
+Verified course plan date: 2026-11-04

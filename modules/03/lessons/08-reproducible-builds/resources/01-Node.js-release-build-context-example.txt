@@ -1,0 +1,50 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 8: Reproducible builds
+Resource: Node.js release-build context example
+Purpose: A complete example workflow for recording a checked-out source commit, locked dependency versions, and actual tool versions.
+
+Assumptions: the repository's release branch is main; package.json defines a build script; package-lock.json is committed; and the application's documented .nvmrc file contains 24. Put the following in .github/workflows/release-build.yml and use the documented runtime version for your application.
+
+name: Release build
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Install from lockfile
+        run: npm ci
+      - name: Build
+        run: npm run build
+      - name: Record build context
+        run: |
+          git diff --exit-code HEAD -- package.json package-lock.json .nvmrc
+          {
+            echo '### Release build context'
+            printf 'Source commit: `%s`\n' "$(git rev-parse HEAD)"
+            printf 'Dependency record: `%s` at source commit\n' 'package-lock.json'
+            printf 'Lockfile SHA-256: `%s`\n' "$(sha256sum package-lock.json | cut -d ' ' -f1)"
+            printf 'Node.js: `%s`\n' "$(node --version)"
+            printf 'npm: `%s`\n' "$(npm --version)"
+            echo '### Installed top-level packages'
+            echo '```text'
+            npm ls --depth=0
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+To read a transitive dependency version, open package-lock.json at the Source commit and inspect its packages entry. To compare the recorded lockfile digest on a Linux machine, check out that commit and run: sha256sum package-lock.json. The short npm ls list covers top-level installed packages; the committed lockfile is the full dependency-version record.
+
+Verified course plan date: 2026-11-04

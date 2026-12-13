@@ -1,0 +1,34 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 37: Challenge and review: Security and quality gates
+Resource: gate-proof.txt
+Purpose: Record the negative-case gate decision and compare the failed candidate with the controlled target's recorded version.
+
+NEGATIVE-CASE PROMOTION CHECK
+
+Target kind (simulated training target or live service):
+Target/environment name:
+Candidate source commit:
+Candidate stored artifact identifier or checksum, if created:
+Candidate run link:
+Run attempt:
+
+Expected blocking gate:
+Observed failing step and cause:
+Observed gate job conclusion:
+Workflow revision examined:
+Dependency path from blocking gate to promotion:
+Observed promotion job state:
+Did any target-changing promotion step run?
+
+Baseline target version or stored artifact identity:
+Baseline record link and time:
+Target version or stored artifact identity after the run:
+After-run record link and time:
+Other deployment activity during the comparison interval:
+Does the target record contain the failed candidate's identity?
+
+Expected: blocking gate fails; promotion does not execute; the failed candidate does not become the target version.
+Observed result, using only the records above:
+Unresolved evidence or required correction:
+
+
+Verified course plan date: 2026-11-04

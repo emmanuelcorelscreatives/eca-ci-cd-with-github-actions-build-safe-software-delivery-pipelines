@@ -1,0 +1,15 @@
+name: Prepare Node for the offline practice app
+description: Select Node and install the dependency-free lock without an advisory request
+inputs:
+  node-version:
+    description: Node version for this leg
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v7
+      with:
+        node-version: ${{ inputs.node-version }}
+        package-manager-cache: false
+    - shell: bash
+      run: npm ci --offline --ignore-scripts --no-audit --no-fund

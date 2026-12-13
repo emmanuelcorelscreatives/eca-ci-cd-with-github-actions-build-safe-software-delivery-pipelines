@@ -1,0 +1,14 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 16: Matrix jobs
+Resource: Worked-example test support list
+Purpose: A small, explicit support list to compare with the example matrix before adapting it to an application.
+
+File: docs/test-support.md
+
+Supported test combinations for this worked example:
+- ubuntu-24.04 / Node 22
+- ubuntu-24.04 / Node 24
+- windows-2022 / Node 24
+
+The example does not claim support for windows-2022 / Node 22. Replace this list with the application's actual supported environments before using the workflow.
+
+Verified course plan date: 2026-11-04

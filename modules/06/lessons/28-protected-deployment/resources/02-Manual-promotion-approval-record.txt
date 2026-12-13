@@ -1,0 +1,21 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 28: Protected deployment
+Resource: Manual promotion approval record
+Purpose: A decision record for a separate human-controlled promotion procedure when GitHub required environment reviewers are unavailable.
+
+Save a separate record for each proposed promotion; do not turn a rejected record into an approved one.
+
+Repository:
+Workflow run link or identifier:
+Proposed version or build identifier:
+Target environment:
+Completed checks examined:
+Reviewer name:
+Decision: Approved / Rejected
+Decision time and time zone:
+Reason or conditions:
+Operator name, if approved:
+Separate deployment procedure reference, if approved:
+
+Procedure: The reviewer examines the identified candidate and completed checks, then records one decision. On Rejected, stop: the operator does not run the separate deployment procedure. On Approved, an authorized operator follows that procedure using access controlled by the deployment target. This record does not make GitHub enforce an approval gate.
+
+Verified course plan date: 2026-11-04

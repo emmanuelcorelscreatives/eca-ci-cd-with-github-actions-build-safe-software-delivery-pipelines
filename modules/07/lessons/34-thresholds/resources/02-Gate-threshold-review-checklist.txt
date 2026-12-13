@@ -1,0 +1,24 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 34: Thresholds
+Resource: Gate threshold review checklist
+Purpose: Checks that each release gate and exception process produces a clear, accountable decision.
+
+- [ ] The policy names the exact workflow check.
+- [ ] The passing threshold is measurable from recorded evidence.
+- [ ] Failed, missing, cancelled, timed-out, and skipped results are classified explicitly.
+- [ ] Exception eligibility is narrower than the blocking threshold.
+- [ ] Results that can never receive an exception are named explicitly.
+- [ ] A retry caused by verified infrastructure failure is distinguished from an exception.
+- [ ] An exception references one full candidate commit ID.
+- [ ] An exception identifies the stored artifact and checksum.
+- [ ] The failed gate and its workflow evidence are linked.
+- [ ] Impact, exposure, justification, and compensating controls are recorded.
+- [ ] A remediation owner and target date are recorded.
+- [ ] The request has a defined expiration date.
+- [ ] The final decision owner is named by role.
+- [ ] The requester cannot approve the request.
+- [ ] Security exceptions require a security risk recommendation.
+- [ ] The decision is recorded as accepted or rejected.
+- [ ] A code, dependency, or artifact change invalidates the old exception.
+- [ ] The workflow result remains truthful even when an exception is accepted.
+
+Verified course plan date: 2026-11-04

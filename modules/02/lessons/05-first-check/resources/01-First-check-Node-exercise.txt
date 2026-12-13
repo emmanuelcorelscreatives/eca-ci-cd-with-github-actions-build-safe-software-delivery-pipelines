@@ -1,0 +1,83 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 5: First check
+Resource: First-check Node exercise
+Purpose: Provide a small runnable example, the exact first-check workflow, and commands for reproducing the passing and failing runs in a scratch GitHub repository.
+
+Use a scratch GitHub repository you can push to. Create these files at its root before running the commands below. If you use your course application instead, use its existing lint and test scripts and its own dependency-install command.
+
+package.json
+{
+  "name": "first-check-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "eslint .",
+    "test": "node --test"
+  }
+}
+
+eslint.config.mjs
+import js from '@eslint/js';
+
+export default [js.configs.recommended];
+
+src/add.mjs
+export function add(a, b) {
+  return a + b;
+}
+
+test/add.test.mjs
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { add } from '../src/add.mjs';
+
+test('adds two numbers', () => {
+  assert.equal(add(2, 2), 4);
+});
+
+Create the branch and generate the dependency lockfile:
+git switch -c first-check
+npm install --save-dev eslint@9 @eslint/js@9
+npm run lint
+npm test
+
+Create .github/workflows/first-check.yml with this content:
+name: First check
+on:
+  push:
+    branches: [first-check]
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Install dependencies
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Test
+        run: npm test
+
+Commit and push the passing check:
+git add package.json package-lock.json eslint.config.mjs src/add.mjs test/add.test.mjs .github/workflows/first-check.yml
+git commit -m "Add first lint and test check"
+git push -u origin first-check
+
+In GitHub, open Actions → First check → the run for first-check → check. Inspect the Lint and Test steps. For the failure exercise, change only the assertion in test/add.test.mjs to:
+assert.equal(add(2, 2), 5);
+
+Push that change:
+git add test/add.test.mjs
+git commit -m "Demonstrate a failing test"
+git push
+
+Open the newer run and expand the failed Test step. Locate Run npm test, then read the assertion details beneath it. After the exercise, change the expected value back to 4, commit, and push the restoration.
+
+Verified course plan date: 2026-11-04

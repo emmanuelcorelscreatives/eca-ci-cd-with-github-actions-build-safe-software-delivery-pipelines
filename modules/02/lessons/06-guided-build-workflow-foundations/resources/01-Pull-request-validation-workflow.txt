@@ -1,0 +1,44 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 6: Guided build: Workflow foundations
+Resource: Pull-request validation workflow
+Purpose: Copyable workflow for a root-level Node.js application with committed "package.json" scripts and "package-lock.json". ([docs.github.com](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax?utm_source=openai))
+
+Save as .github/workflows/pr-validation.yml. Match the two script commands to the application's real package.json before committing.
+
+name: PR validation
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm run lint
+
+  test:
+    needs: lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm test
+
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,32 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 11: Retention
+Resource: Evidence access and retention policy
+Purpose: Copyable example and fill-in record for a training release.
+
+File: evidence-policy.txt
+
+EXAMPLE — PRIVATE TRAINING REPOSITORY
+Repository visibility: Private.
+Who needs access: Maintainer and release reviewer require repository read access to inspect runs and logs and download artifacts. Do not add access solely to simplify distribution.
+Review target: Finish release review within 14 days of the run.
+GitHub retention choice: 30 days for newly created checks, workflow runs, commit statuses, logs, and artifacts, subject to any organization or enterprise cap.
+Artifact-specific choice: Keep the release artifact for the repository's 30-day period. Give a temporary diagnostic artifact a shorter period only if its use ends sooner.
+Separate-copy decision: If evidence is needed after day 30, arrange a controlled copy before expiry. Include the release artifact, checksum, source commit identifier, run identifier, and review record. An address pointing to a run is not a substitute for the retained evidence.
+Decision owner: ____________________
+Approved separate storage location, if needed: ____________________
+Who may access that location: ____________________
+Separate retention date, if needed: ____________________
+Revisit this decision if the review window or access needs change.
+
+YOUR REPOSITORY
+Visibility: ____________________
+People or roles needing read access: ____________________
+Last expected review date or review window: ____________________
+GitHub retention period in days: ____________________
+Organization or enterprise cap checked by: ____________________
+Artifacts needing a shorter individual period, if any: ____________________
+Evidence required beyond GitHub retention: ____________________
+Approved storage location and access: ____________________
+Separate retention date and copy owner: ____________________
+Policy owner and review date: ____________________
+
+Verified course plan date: 2026-11-04

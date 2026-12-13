@@ -1,0 +1,60 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 21: Federated identity
+Resource: federated-identity-test-checklist.txt
+Purpose: Record the positive and negative evidence that the credential path is short-lived and narrowly scoped.
+
+FEDERATED IDENTITY TEST RECORD
+
+Identity provider
+[ ] Provider URL is https://token.actions.githubusercontent.com
+[ ] Audience is sts.amazonaws.com
+
+GitHub job
+[ ] Only the intended job has id-token: write
+[ ] The job contains only the steps needed for identity inspection and the AWS test
+[ ] The complete OIDC token is never printed
+[ ] No AWS_ACCESS_KEY_ID input is present
+[ ] No AWS_SECRET_ACCESS_KEY input is present
+
+Observed claims from the main-branch run
+Issuer:
+Audience:
+Subject:
+Repository:
+Ref:
+Workflow reference:
+
+AWS role
+Role name: gha-training-identity
+Role ARN:
+[ ] Federated principal points to token.actions.githubusercontent.com in the intended account
+[ ] Trust action is sts:AssumeRoleWithWebIdentity
+[ ] Audience condition equals sts.amazonaws.com
+[ ] Subject condition exactly matches the observed main-branch subject
+[ ] The subject condition does not use a repository-wide wildcard
+[ ] Attached application permissions are absent for the identity-only test, or limited to the exact training target
+
+Session controls
+[ ] allowed-account-ids contains the intended twelve-digit account ID
+[ ] role-duration-seconds is 900
+[ ] Role session name includes the GitHub run ID
+
+Positive test from main
+GitHub run ID:
+[ ] Claims show refs/heads/main
+[ ] Credential configuration succeeds
+[ ] Returned Account matches the intended AWS account
+[ ] Returned Arn contains assumed-role/gha-training-identity/gha-
+
+Negative test from a temporary branch
+Branch name:
+GitHub run ID:
+[ ] Claims show the temporary branch
+[ ] Credential configuration is denied
+[ ] Verify assumed identity does not run
+
+Final decision
+[ ] Intended main-branch job is accepted
+[ ] Temporary-branch job is rejected
+[ ] The evidence identifies the repository, branch, role, account, run, and requested session duration
+
+Verified course plan date: 2026-11-04

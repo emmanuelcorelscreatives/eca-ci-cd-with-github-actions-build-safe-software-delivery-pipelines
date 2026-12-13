@@ -1,0 +1,32 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 28: Protected deployment
+Resource: Approval exercise workflow
+Purpose: A no-credential GitHub Actions workflow for checking whether an environment reviewer rule holds and releases a job.
+
+Save as .github/workflows/approval-exercise.yml on the repository’s default branch after configuring the production-like environment and its reviewer rule.
+
+name: Approval exercise
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Exercise prerequisite
+        run: printf '%s\n' 'Training prerequisite complete'
+
+  promotion-check:
+    needs: preflight
+    runs-on: ubuntu-latest
+    environment: production-like
+    steps:
+      - name: Exercise approval boundary
+        run: printf '%s\n' 'Approval gate opened; no deployment performed'
+
+This exercise prints messages only. It does not run application tests or deploy an application.
+
+Verified course plan date: 2026-11-04

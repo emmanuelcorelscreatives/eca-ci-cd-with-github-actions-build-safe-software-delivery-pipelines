@@ -1,0 +1,57 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 41: Runbook
+Resource: Deployment recovery runbook template
+Purpose: Repository-ready procedure and incident record for the training target; replace bracketed project fields before operational use.
+
+# Deployment recovery
+
+## Access and target
+- Target environment and service: [fill in]
+- Person authorized to pause promotions: [fill in]
+- Person authorized to start recovery: [fill in]
+- Required deployment reviewer or approval route: [fill in]
+- Release-owner contact route: [fill in]
+- Data-owner contact route and migration record: [fill in]
+- Approved recovery entry point, with exact workflow or target-control name: [fill in]
+- Recovery input names for environment and stored artifact: [fill in]
+- Service-health location and expected result: [fill in]
+- Business-critical smoke check and expected result: [fill in]
+
+Keep credential values out of this document and incident handoffs.
+
+## Incident record
+- Target environment: [fill in]
+- Time problem was observed: [fill in]
+- Affected deployment and workflow-run links: [fill in]
+- Artifact currently served and its source commit: [fill in]
+- Last known healthy artifact and its source commit: [fill in]
+- Healthy artifact's successful build run and recorded checksum: [fill in]
+- Data change or migration record: [fill in]
+- Operator and reviewer decision: [fill in]
+
+Find deployment history under the repository's Deployments view. Inspect the affected workflow run under Actions. Find the proposed healthy deliverable in the successful build run's Artifacts section. Match its identifier, build record, and recorded checksum before selecting it.
+
+## Decide before restoring
+1. Is a deployment still in progress? If yes, pause further promotions through the release owner. Establish the target's observed state before starting another action.
+2. Did the failure occur before traffic moved, with the healthy version still serving? If yes, leave it in place and investigate; do not restore merely because a job failed.
+3. Is the target serving an unhealthy version? If yes, consider the last known healthy stored artifact, subject to the following checks.
+4. Did the release change a database or shared data format? Check the migration record with the data owner. If compatibility with the previous application version is unknown or unsafe, STOP. Escalate; do not automatically reverse data changes.
+5. Is the chosen artifact unavailable, its identity or checksum unresolved, or its target compatibility uncertain? STOP and escalate. Do not substitute a rebuild.
+
+## Restore the stored artifact
+- Confirm the exact target, stored artifact identifier, successful build run, checksum, required access, and applicable review decision.
+- Use the approved recovery entry point named above. Supply its documented environment and stored-artifact inputs. If that entry point is a manually triggered GitHub Actions workflow, open it under Actions and select Run workflow.
+- Record the recovery run link, operator, reviewer decision, and time. Do not blindly rerun the failed release workflow or rebuild from an old commit.
+
+## Verify the target
+- Artifact actually serving, with observation time: [fill in]
+- Does served identity match the requested stored artifact? [fill in]
+- Service-health result and time: [fill in]
+- Business-critical smoke-check result and time: [fill in]
+- Decision and supporting run or deployment links: [fill in]
+
+Keep the incident open and escalate if identity, health, or smoke checks do not pass.
+
+## Stop and escalate
+Stop for an active unresolved deployment, wrong target, missing artifact or checksum, missing access or approval, uncertain data compatibility, or failed post-restore checks. Contact the release owner and, for data uncertainty, the data owner. Hand over this incident record, deployment and workflow-run links, artifact identifiers, migration assessment, and observed verification results. Do not include credentials.
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,34 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 10: Caching
+Resource: dependency-cache.yml
+Purpose: Complete example workflow for inspecting an npm dependency-cache miss and hit in a training repository with root-level npm files and lint and test scripts.
+
+name: Dependency cache check
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Cache npm downloads
+        id: npm-cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.npm
+          key: npm-lesson10-v1-${{ runner.os }}-ubuntu-24.04-${{ runner.arch }}-node24-${{ hashFiles('package-lock.json', 'package.json', '.npmrc') }}
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+
+
+Verified course plan date: 2026-11-04

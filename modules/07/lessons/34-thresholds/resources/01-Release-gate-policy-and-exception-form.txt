@@ -1,0 +1,146 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 34: Thresholds
+Resource: Release gate policy and exception form
+Purpose: Provides the complete policy file and GitHub issue form used in the demonstration.
+
+FILE: docs/release-gates.md
+
+# Release gate policy
+
+## Scope
+This policy applies to every stored artifact proposed for production-like promotion.
+
+## Gate: `test`
+Pass: The required test command completes with zero failed tests, and the readable test report is published.
+
+Block: Any failed test, missing report, timeout, cancellation, or skipped result.
+
+Exception: Not allowed. A verified runner or service failure may be rerun, but the failed or incomplete result is never accepted.
+
+## Gate: `dependency-review`
+Pass: The candidate introduces no high or critical vulnerability in a runtime dependency.
+
+Block: One or more new high or critical runtime findings, or no complete result.
+
+Exception: A high finding may be considered. A critical finding is never eligible.
+
+## Exception requirements
+An exception must:
+- reference one full candidate commit ID;
+- name the stored artifact and checksum;
+- name the failed gate and link its evidence;
+- explain impact, exposure, and why the defect cannot be fixed before release;
+- list compensating controls;
+- name a remediation owner and target date;
+- expire within 30 calendar days;
+- be decided before promotion.
+
+## Decision process
+The Release Owner is the final decision owner. The requester cannot approve the request. For `dependency-review`, the Security Owner must add a risk recommendation.
+
+An accepted exception applies only to the recorded commit, artifact, gate, and expiration date. Any code or dependency change requires a new decision.
+
+The Release Owner records:
+
+Decision: accepted | rejected
+Candidate commit: <full commit ID>
+Artifact: <name and checksum>
+Gate: <check name>
+Expires: <YYYY-MM-DD>
+Remediation owner: @username
+Reason: <decision rationale>
+
+
+FILE: .github/ISSUE_TEMPLATE/gate-exception.yml
+
+name: Gate exception
+description: Request a time-limited exception for an eligible release gate.
+title: "[Gate exception]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form only for a result marked exception-eligible in docs/release-gates.md.
+
+  - type: input
+    id: candidate
+    attributes:
+      label: Candidate commit
+      description: Paste the full commit ID shown by GitHub.
+    validations:
+      required: true
+
+  - type: input
+    id: artifact
+    attributes:
+      label: Artifact and checksum
+      description: Enter the stored artifact name and checksum.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: gate
+    attributes:
+      label: Failed gate
+      options:
+        - dependency-review
+    validations:
+      required: true
+
+  - type: input
+    id: evidence
+    attributes:
+      label: Workflow evidence
+      description: Link the failed workflow run and identify the relevant finding.
+    validations:
+      required: true
+
+  - type: textarea
+    id: justification
+    attributes:
+      label: Justification
+      description: Explain why the defect cannot be fixed before the requested release.
+    validations:
+      required: true
+
+  - type: textarea
+    id: risk
+    attributes:
+      label: Impact and exposure
+      description: Describe the potential impact and the candidate's actual exposure.
+    validations:
+      required: true
+
+  - type: textarea
+    id: controls
+    attributes:
+      label: Compensating controls
+      description: Describe the controls that reduce exposure while the exception is active.
+    validations:
+      required: true
+
+  - type: textarea
+    id: remediation
+    attributes:
+      label: Remediation plan
+      description: Name the remediation owner, planned work, and target date.
+    validations:
+      required: true
+
+  - type: input
+    id: expires
+    attributes:
+      label: Expiration date
+      description: Use YYYY-MM-DD. The date must be within 30 calendar days.
+      placeholder: YYYY-MM-DD
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: acknowledgement
+    attributes:
+      label: Acknowledgement
+      options:
+        - label: I confirm that this request does not cover a critical finding or a failed test.
+          required: true
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,11 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 2: Events and jobs
+Resource: Pull-request trigger and job-order checklist
+Purpose: A compact reference for applying the lesson’s workflow edits.
+
+□ Choose `pull_request` for the proposed-change validation workflow. Its default activity types are `opened`, `synchronize`, and `reopened`; an explicit `types` list can also include `ready_for_review`. ([docs.github.com](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows?ref=content.mainawycliffe.dev&utm_source=openai))
+□ If validation is for pull requests into `main`, place `branches: [main]` under `pull_request`. This filter matches the pull request’s target branch. ([docs.github.com](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow?utm_source=openai))
+□ Decide whether a `paths` filter is appropriate before adding one. Branch and path filters must both match, and a skipped required workflow can leave checks pending. ([docs.github.com](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax?utm_cta=website-workload-data-late-get-started-live-demo&utm_source=openai))
+□ For the sequential example, put `needs: lint` directly under the `test` job. A job needing another job waits for its success and is skipped by default if that prerequisite fails or is skipped. ([docs.github.com](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax?utm_source=openai))
+□ Review the file, then use GitHub’s `Commit changes...` control to save the edit on a working branch. When a workflow run exists, its Actions graph shows job dependencies as connecting lines. ([docs.github.com](https://docs.github.com/en/repositories/working-with-files/managing-files/editing-files?authuser=0&utm_source=openai))
+
+Verified course plan date: 2026-11-04

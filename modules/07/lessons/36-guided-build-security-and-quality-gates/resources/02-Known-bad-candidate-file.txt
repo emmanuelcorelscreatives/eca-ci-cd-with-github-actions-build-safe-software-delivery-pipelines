@@ -1,0 +1,16 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 36: Guided build: Security and quality gates
+Resource: Known-bad candidate file
+Purpose: Provide a deterministic quality-gate failure on a separate candidate branch.
+
+Create gate-drill/release-candidate.mjs on the candidate branch:
+
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+test('gate drill: candidate is approved', () => {
+  assert.equal('candidate-rejected', 'approved');
+});
+
+Keep this file off the normal release line. The quality job runs it only when the file exists.
+
+Verified course plan date: 2026-11-04

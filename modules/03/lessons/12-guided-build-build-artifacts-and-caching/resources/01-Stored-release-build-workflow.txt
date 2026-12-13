@@ -1,0 +1,97 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 12: Guided build: Build artifacts and caching
+Resource: Stored release build workflow
+Purpose: Complete workflow to save as .github/workflows/build-release.yml for the demonstrated Node.js application.
+
+name: Stored release build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Validate
+        run: |
+          npm run lint
+          npm test
+
+      - name: Build once and package
+        shell: bash
+        run: |
+          set -euo pipefail
+          source_commit="$(git rev-parse HEAD)"
+          test "$source_commit" = "$GITHUB_SHA"
+          npm run build
+          test -d dist
+          test -n "$(find dist -type f -print -quit)"
+
+          mkdir -p release/stage
+          cp -a dist release/stage/dist
+          printf '{"source_commit":"%s","node":"%s","npm":"%s","lock_sha256":"%s","runner_os":"%s","runner_arch":"%s","run_id":"%s","run_attempt":"%s"}\n' \
+            "$source_commit" "$(node --version)" "$(npm --version)" \
+            "$(sha256sum package-lock.json | cut -d ' ' -f1)" \
+            "$RUNNER_OS" "$RUNNER_ARCH" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > release/stage/build-info.json
+
+          bundle="app-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${source_commit}.tar.gz"
+          tar -czf "release/$bundle" -C release/stage .
+          (cd release && sha256sum "$bundle" > SHA256SUMS)
+          (cd release && sha256sum -c SHA256SUMS)
+
+      - name: Store release
+        uses: actions/upload-artifact@v7
+        with:
+          name: release-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+          path: |
+            release/*.tar.gz
+            release/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Retrieve stored release
+        uses: actions/download-artifact@v8
+        with:
+          name: release-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+          path: retrieved
+
+      - name: Verify downloaded bytes and source
+        shell: bash
+        run: |
+          set -euo pipefail
+          (cd retrieved && sha256sum -c SHA256SUMS)
+          bundle="retrieved/app-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${GITHUB_SHA}.tar.gz"
+          tar -tzf "$bundle" | grep -Fx './build-info.json'
+          tar -xOzf "$bundle" ./build-info.json | node -e '
+            let input = "";
+            process.stdin.on("data", chunk => input += chunk);
+            process.stdin.on("end", () => {
+              const info = JSON.parse(input);
+              if (info.source_commit !== process.env.GITHUB_SHA ||
+                  info.run_id !== process.env.GITHUB_RUN_ID ||
+                  info.run_attempt !== process.env.GITHUB_RUN_ATTEMPT) {
+                throw new Error("Build metadata does not match this run");
+              }
+              console.log("Stored bundle metadata matches the workflow run");
+            });
+          '
+
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,27 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 43: Challenge and review: Rollback and failure recovery
+Resource: ops/recovery-card.json
+Purpose: Provides the expected version, health result, business smoke result, and supported data states for the recovery challenge.
+
+{
+  "environment": "production-like",
+  "expected_version": "1.8.4",
+  "health": {
+    "expected_http_status": 200,
+    "expected_state": "ok"
+  },
+  "business_smoke": {
+    "name": "load existing customer order",
+    "expected_http_status": 200,
+    "expected_result": "order-readable"
+  },
+  "data": {
+    "compatible_schema_ids": [
+      "m014-add-order-note",
+      "m015-add-customer-phone"
+    ],
+    "assumption": "Version 1.8.4 can process existing customer orders only while customer_display_name remains optional."
+  }
+}
+
+
+Verified course plan date: 2026-11-04

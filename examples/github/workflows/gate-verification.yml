@@ -1,0 +1,25 @@
+name: Blocking gate drill (practice template)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare-node
+        with:
+          node-version: '24'
+      - name: Run deterministic blocking fixture
+        run: npm run gate -- fixtures/gates/failed-test.json fixtures/gates/trusted-identity.json
+  promotion_marker:
+    permissions: {}
+    needs: gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - run: echo 'PROMOTION MARKER (no deployment)'

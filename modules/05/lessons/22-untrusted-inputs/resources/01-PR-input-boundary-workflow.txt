@@ -1,0 +1,26 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 22: Untrusted inputs
+Resource: PR input boundary workflow
+Purpose: A complete safe title-check workflow to place in .github/workflows/pr-input-boundary.yml.
+
+name: PR input boundary
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited]
+permissions:
+  contents: read
+jobs:
+  title-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          if [[ "$PR_TITLE" == change:* ]]; then
+            echo "Title format accepted"
+          else
+            echo "Title must begin with change:"
+            exit 1
+          fi
+
+Verified course plan date: 2026-11-04

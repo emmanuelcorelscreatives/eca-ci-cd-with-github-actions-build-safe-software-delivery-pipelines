@@ -1,0 +1,27 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 43: Challenge and review: Rollback and failure recovery
+Resource: review-evidence/recovery-evidence.json
+Purpose: Supplies deterministic recorded observations for the challenge review without representing them as a live production result.
+
+{
+  "evidence_id": "lesson-43-challenge",
+  "environment": "production-like",
+  "deployed": {
+    "version": "1.8.4"
+  },
+  "health": {
+    "http_status": 200,
+    "state": "ok"
+  },
+  "business_smoke": {
+    "name": "load existing customer order",
+    "http_status": 500,
+    "result": "schema-error"
+  },
+  "data": {
+    "schema_id": "m016-require-customer-display-name",
+    "observed_error": "customer_display_name cannot be null"
+  }
+}
+
+
+Verified course plan date: 2026-11-04

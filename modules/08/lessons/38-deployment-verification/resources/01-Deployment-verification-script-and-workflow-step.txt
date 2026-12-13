@@ -1,0 +1,59 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 38: Deployment verification
+Resource: Deployment verification script and workflow step
+Purpose: Run a version-aware health check and a repeatable catalog smoke test after deploying the training application.
+
+Create scripts/verify-deployment.sh:
+
+#!/usr/bin/env bash
+set -euo pipefail
+
+: "${BASE_URL:?Set BASE_URL to the deployed service URL}"
+: "${EXPECTED_VERSION:?Set EXPECTED_VERSION from the deployment record}"
+
+base="${BASE_URL%/}"
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
+
+fetch() {
+  curl --fail --silent --show-error \
+    --connect-timeout 5 --max-time 15 \
+    --retry 2 --retry-delay 2 \
+    --output "$2" "$1"
+}
+
+fetch "$base/health" "$tmp/health.json"
+if ! jq -e --arg version "$EXPECTED_VERSION" \
+  '.status == "ok" and .version == $version' \
+  "$tmp/health.json" >/dev/null; then
+  echo "Health failed: status or version mismatch" >&2
+  exit 1
+fi
+printf 'Health passed for version %s\n' "$EXPECTED_VERSION"
+
+fetch "$base/api/catalog/sku/demo" "$tmp/catalog.json"
+if ! jq -e \
+  '.sku == "demo" and .available == true and (.price_cents | type == "number" and . > 0)' \
+  "$tmp/catalog.json" >/dev/null; then
+  echo "Catalog smoke test failed: demo item unavailable or price invalid" >&2
+  exit 1
+fi
+echo "Catalog smoke test passed: demo item is purchasable"
+
+Run after deployment from the repository directory, entering real values at the prompts:
+
+read -r -p 'Staging base URL: ' BASE_URL
+read -r -p 'Deployed version from the deployment record: ' EXPECTED_VERSION
+export BASE_URL EXPECTED_VERSION
+bash scripts/verify-deployment.sh
+
+Example step to place after a deployment step whose id is deploy and whose version output identifies the installed artifact:
+
+- name: Verify deployed service
+  env:
+    BASE_URL: ${{ vars.STAGING_BASE_URL }}
+    EXPECTED_VERSION: ${{ steps.deploy.outputs.version }}
+  run: bash scripts/verify-deployment.sh
+
+Before use, match the two endpoint paths and their JSON assertions to the training application's actual response contract. Make sure curl and jq are available where the script runs. Point BASE_URL at the deployed service, and supply the installed artifact's recorded version rather than assuming the current workflow commit is deployed.
+
+Verified course plan date: 2026-11-04

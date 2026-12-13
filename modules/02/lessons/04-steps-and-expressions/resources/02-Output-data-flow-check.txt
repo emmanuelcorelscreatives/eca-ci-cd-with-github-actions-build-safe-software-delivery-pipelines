@@ -1,0 +1,18 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 4: Steps and expressions
+Resource: Output data-flow check
+Purpose: A short diagnostic checklist for tracing a value from its producing step to a dependent job.
+
+Output data-flow check
+
+[ ] The producing step has a stable id, such as make_label.
+[ ] The producing command writes name=value to "$GITHUB_OUTPUT".
+[ ] A later step in the same job reads steps.<step_id>.outputs.<output_name>.
+[ ] The producing job maps the step output under jobs.<job_id>.outputs.
+[ ] The consuming job declares the producing job under needs.
+[ ] The consuming job reads needs.<job_id>.outputs.<output_name>.
+[ ] Expressions are assigned through env before their values are handled by shell code.
+[ ] Shell variables are quoted when used.
+[ ] The prepare and report logs show the same actual run-label value.
+[ ] The value is small, intentional, and non-secret.
+
+Verified course plan date: 2026-11-04

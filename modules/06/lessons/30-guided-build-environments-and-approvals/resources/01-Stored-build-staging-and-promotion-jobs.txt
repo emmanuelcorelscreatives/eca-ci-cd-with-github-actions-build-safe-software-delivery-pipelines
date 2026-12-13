@@ -1,0 +1,68 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 30: Guided build: Environments and approvals
+Resource: Stored-build staging and promotion jobs
+Purpose: Add deployment jobs to an existing release workflow whose validated build job uploads the specified static-site artifact.
+
+Append these jobs beneath the existing workflow's jobs key. They assume an upstream job with ID build uploads one artifact named site-release containing site/index.html, SHA256SUMS with paths relative to the artifact root, and source-commit.txt containing the workflow commit. The existing build job must depend on the required checks. Configure both GitHub environments and the production-like required reviewer before adding promote. For an approved manual-review alternative, omit promote until its separate gate controls access to production-like credentials. Put each Pages project's actual name in its GitHub environment variable PAGES_PROJECT; put the corresponding account ID and API token in that environment's secrets.
+
+  staging:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment: staging
+    permissions:
+      contents: read
+    concurrency:
+      group: deploy-staging
+      cancel-in-progress: false
+    steps:
+      - name: Download stored build
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: site-release
+          path: release
+      - name: Check stored build
+        run: |
+          cd release
+          sha256sum -c SHA256SUMS
+          test -f site/index.html
+          test "$(cat source-commit.txt)" = "$GITHUB_SHA"
+          printf 'Release commit: %s\n' "$GITHUB_SHA"
+      - name: Deploy stored build to staging
+        env:
+          PAGES_PROJECT: ${{ vars.PAGES_PROJECT }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx --yes wrangler@4.157.0 pages deploy release/site --project-name "$PAGES_PROJECT" --branch main --commit-hash "$GITHUB_SHA"
+
+  promote:
+    needs: staging
+    runs-on: ubuntu-latest
+    environment: production-like
+    permissions:
+      contents: read
+    concurrency:
+      group: deploy-production-like
+      cancel-in-progress: false
+    steps:
+      - name: Download stored build
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: site-release
+          path: release
+      - name: Check stored build
+        run: |
+          cd release
+          sha256sum -c SHA256SUMS
+          test -f site/index.html
+          test "$(cat source-commit.txt)" = "$GITHUB_SHA"
+          printf 'Release commit: %s\n' "$GITHUB_SHA"
+      - name: Deploy approved build to production-like
+        env:
+          PAGES_PROJECT: ${{ vars.PAGES_PROJECT }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx --yes wrangler@4.157.0 pages deploy release/site --project-name "$PAGES_PROJECT" --branch main --commit-hash "$GITHUB_SHA"
+
+After staging, retain the actual run ID, commit, artifact name, staging Pages project, and deployment result. Do not approve the waiting promote job merely to make the workflow appear complete.
+
+Verified course plan date: 2026-11-04

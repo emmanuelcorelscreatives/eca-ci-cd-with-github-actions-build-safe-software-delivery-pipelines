@@ -1,0 +1,92 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 15: Composite actions
+Resource: Composite action reference files
+Purpose: Provides the complete composite action and caller workflow used in the lesson.
+
+File: .github/actions/project-check/action.yml
+
+name: Project check
+description: Install dependencies, lint, test, and report the checked commit.
+
+inputs:
+  working-directory:
+    description: Directory containing package.json and package-lock.json.
+    required: false
+    default: .
+
+outputs:
+  checked-commit:
+    description: Commit validated by this action.
+    value: ${{ steps.record.outputs.checked-commit }}
+
+runs:
+  using: composite
+  steps:
+    - name: Install dependencies
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      run: npm ci
+
+    - name: Lint
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      run: npm run lint
+
+    - name: Test
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      run: npm test
+
+    - name: Record checked commit
+      id: record
+      shell: bash
+      run: printf 'checked-commit=%s\n' "$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+
+File: .github/workflows/validation.yml
+
+name: Pull request validation
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+
+      - name: Run project checks
+        id: project-check
+        uses: ./.github/actions/project-check
+        with:
+          working-directory: .
+
+      - name: Confirm checked commit
+        env:
+          CHECKED_COMMIT: ${{ steps.project-check.outputs.checked-commit }}
+        shell: bash
+        run: test "$CHECKED_COMMIT" = "$GITHUB_SHA"
+
+
+Local-action paths begin with ./ on both GitHub.com and GitHub Enterprise Server.
+The runner must check out the repository before invoking the local action.
+The following repeats the same caller step; it is not a different path syntax:
+
+      - name: Run project checks
+        id: project-check
+        uses: ./.github/actions/project-check
+        with:
+          working-directory: .
+
+Verified course plan date: 2026-11-04

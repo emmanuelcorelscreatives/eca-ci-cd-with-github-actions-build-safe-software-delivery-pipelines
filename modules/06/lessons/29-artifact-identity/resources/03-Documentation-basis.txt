@@ -1,0 +1,7 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 29: Artifact identity
+Resource: Documentation basis
+Purpose: Primary documentation for the artifact fields and workflow controls used in the exercise.
+
+GitHub’s artifact API documents artifact ID, digest, expiration, and originating run fields. ([docs.github.com](https://docs.github.com/en/rest/actions/artifacts?apiVersion=2026-03-10&utm_source=openai)) GitHub documents artifact immutability and the new ID assigned after replacement. ([github.com](https://github.com/actions/upload-artifact/blob/main/docs/MIGRATION.md?utm_source=openai)) The download action documents selection by artifact ID, cross-run inputs, and digest-mismatch handling. ([github.com](https://github.com/actions/download-artifact?azure-portal=true&utm_source=openai)) GitHub CLI documents the run fields used to inspect source commit and job conclusions. ([cli.github.com](https://cli.github.com/manual/gh_run_view?trk=article-ssr-frontend-pulse_little-text-block&utm_source=openai)) GitHub’s workflow syntax documents manual input types and scoped token permissions. ([docs.github.com](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax?utm_source=openai))
+
+Verified course plan date: 2026-11-04

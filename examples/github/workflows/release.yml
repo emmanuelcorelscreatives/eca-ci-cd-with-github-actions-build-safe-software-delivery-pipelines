@@ -1,0 +1,90 @@
+name: Release rehearsal (no deployment)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quality:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/reusable-checks.yml
+    with:
+      node-version: '24'
+  inventory:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare-node
+        with:
+          node-version: '24'
+      - name: Verify the lab has no npm dependencies (not an advisory scan)
+        run: node scripts/check-offline-dependencies.cjs
+  build:
+    needs: [quality, inventory]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      artifact: ${{ steps.package.outputs.artifact }}
+      checksum: ${{ steps.package.outputs.checksum }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare-node
+        with:
+          node-version: '24'
+      - name: Build once and record package identity
+        id: package
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          npm run build
+          hash=$(sha256sum dist/result.json | cut -d ' ' -f1)
+          printf 'artifact=release-%s-%s-%s\nchecksum=%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SHA" "$hash" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.package.outputs.artifact }}
+          path: dist/result.json
+          if-no-files-found: error
+          retention-days: 14
+  staging_rehearsal:
+    needs: [quality, inventory, build]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare-node
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ needs.build.outputs.artifact }}
+          path: retrieved
+      - name: Check the stored artifact and rehearse staging smoke check
+        env:
+          EXPECTED_SHA256: ${{ needs.build.outputs.checksum }}
+        run: node scripts/verify-bundle.cjs retrieved/result.json "$EXPECTED_SHA256" "$GITHUB_SHA"
+  promotion_rehearsal:
+    needs: [quality, inventory, build, staging_rehearsal]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare-node
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ needs.build.outputs.artifact }}
+          path: retrieved
+      - name: Verify the same stored artifact again (no deployment or reviewer approval)
+        env:
+          EXPECTED_SHA256: ${{ needs.build.outputs.checksum }}
+        run: node scripts/verify-bundle.cjs retrieved/result.json "$EXPECTED_SHA256" "$GITHUB_SHA"

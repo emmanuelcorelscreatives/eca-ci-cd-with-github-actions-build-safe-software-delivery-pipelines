@@ -1,0 +1,14 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 18: Guided build: Workflow reuse and matrices
+Resource: Run evidence notes
+Purpose: Record the real completed run and the refactor choices without inventing a result.
+
+Pull request: __________
+Successful Actions run link: __________
+Commit identifier displayed for that run: __________
+Node 22 job status: __________
+Node 24 job status: __________
+If a job failed before the successful run, failed job and step: __________
+Access and execution choices to review: caller permissions = contents: read; called job permissions = contents: read; checkout persist-credentials = false; inherited secrets = not configured; automatic setup-node npm cache = disabled; newer runs of the same pull request cancel older validation runs.
+Record a successful run only after both jobs have completed successfully. Use the actual run’s link, identifier, statuses, and logs.
+
+Verified course plan date: 2026-11-04

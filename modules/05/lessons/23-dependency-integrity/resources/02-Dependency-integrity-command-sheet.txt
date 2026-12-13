@@ -1,0 +1,26 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 23: Dependency integrity
+Resource: Dependency integrity command sheet
+Purpose: Inventory workflow action references and inspect the final repository changes.
+
+# Inventory every tracked uses reference in workflow files
+git grep "uses:" -- .github/workflows .github/actions
+
+# Show the dependency-integrity changes
+git diff -- .github/workflows/pr-validation.yml .github/action-dependencies.md .github/dependabot.yml
+
+# Check the edited diff for whitespace errors
+git diff --check
+
+# Review the files staged for commit
+git status --short
+
+# Unverified example full commit references from the source download.
+# These are reference strings, not shell commands or approved resolved commits.
+# Independently verify canonical ownership/release/entry points before use.
+# actions/checkout v7.0.1
+actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+# actions/setup-node v7.1.0
+actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+
+Verified course plan date: 2026-11-04

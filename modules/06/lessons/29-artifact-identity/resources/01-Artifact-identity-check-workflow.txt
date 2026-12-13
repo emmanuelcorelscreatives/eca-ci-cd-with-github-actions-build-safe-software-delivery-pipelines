@@ -1,0 +1,105 @@
+CI/CD with GitHub Actions: Build Safe Software Delivery Pipelines — Lesson 29: Artifact identity
+Resource: Artifact identity check workflow
+Purpose: A manual, read-only check that two proposed promotion references select one tested run and one stored release file.
+
+Save as .github/workflows/artifact-identity.yml. Use a source artifact containing release.tar.gz and release.tar.gz.sha256. Supply the expected archive digest and release-file SHA-256 from the selected build’s recorded receipt, rather than deriving the expected values from this workflow’s downloads.
+
+name: Artifact identity check
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: Successful, tested source workflow run ID
+        required: true
+        type: string
+      source_commit:
+        description: Full source commit SHA from that run
+        required: true
+        type: string
+      staging_artifact_id:
+        description: Proposed staging artifact ID
+        required: true
+        type: string
+      production_artifact_id:
+        description: Proposed production-like artifact ID
+        required: true
+        type: string
+      expected_digest:
+        description: 'Recorded artifact archive digest, beginning sha256:'
+        required: true
+        type: string
+      expected_file_sha256:
+        description: Recorded SHA-256 of release.tar.gz
+        required: true
+        type: string
+
+permissions:
+  actions: read
+
+jobs:
+  verify_identity:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify selected record
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+          SOURCE_COMMIT: ${{ inputs.source_commit }}
+          STAGING_ID: ${{ inputs.staging_artifact_id }}
+          PRODUCTION_ID: ${{ inputs.production_artifact_id }}
+          EXPECTED_DIGEST: ${{ inputs.expected_digest }}
+          EXPECTED_FILE_SHA256: ${{ inputs.expected_file_sha256 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_RUN_ID" =~ ^[0-9]+$ ]]
+          [[ "$STAGING_ID" =~ ^[0-9]+$ ]]
+          [[ "$PRODUCTION_ID" =~ ^[0-9]+$ ]]
+          [[ "$SOURCE_COMMIT" =~ ^[0-9a-fA-F]{40}$ ]]
+          [[ "$EXPECTED_DIGEST" =~ ^sha256:[0-9a-fA-F]{64}$ ]]
+          [[ "$EXPECTED_FILE_SHA256" =~ ^[0-9a-fA-F]{64}$ ]]
+          [[ "$STAGING_ID" == "$PRODUCTION_ID" ]] || { echo 'Proposed artifact IDs differ'; exit 1; }
+          run_base="repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN_ID"
+          artifact_base="repos/$GITHUB_REPOSITORY/actions/artifacts/$STAGING_ID"
+          [[ "$(gh api "$run_base" --jq '.conclusion')" == success ]]
+          [[ "$(gh api "$run_base" --jq '.head_sha')" == "$SOURCE_COMMIT" ]]
+          [[ "$(gh api "$artifact_base" --jq '.workflow_run.id')" == "$SOURCE_RUN_ID" ]]
+          [[ "$(gh api "$artifact_base" --jq '.workflow_run.head_sha')" == "$SOURCE_COMMIT" ]]
+          [[ "$(gh api "$artifact_base" --jq '.expired')" == false ]]
+          [[ "$(gh api "$artifact_base" --jq '.digest')" == "$EXPECTED_DIGEST" ]]
+      - name: Download staging reference
+        uses: actions/download-artifact@v8
+        with:
+          artifact-ids: ${{ inputs.staging_artifact_id }}
+          run-id: ${{ inputs.source_run_id }}
+          github-token: ${{ github.token }}
+          path: staging
+          digest-mismatch: error
+      - name: Download production-like reference
+        uses: actions/download-artifact@v8
+        with:
+          artifact-ids: ${{ inputs.production_artifact_id }}
+          run-id: ${{ inputs.source_run_id }}
+          github-token: ${{ github.token }}
+          path: production-like
+          digest-mismatch: error
+      - name: Verify downloaded files
+        env:
+          SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+          SOURCE_COMMIT: ${{ inputs.source_commit }}
+          ARTIFACT_ID: ${{ inputs.staging_artifact_id }}
+          EXPECTED_FILE_SHA256: ${{ inputs.expected_file_sha256 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          (cd staging && sha256sum -c release.tar.gz.sha256)
+          (cd production-like && sha256sum -c release.tar.gz.sha256)
+          staging_sha="$(sha256sum staging/release.tar.gz | cut -d ' ' -f1)"
+          production_sha="$(sha256sum production-like/release.tar.gz | cut -d ' ' -f1)"
+          [[ "$staging_sha" == "$EXPECTED_FILE_SHA256" ]]
+          [[ "$production_sha" == "$EXPECTED_FILE_SHA256" ]]
+          cmp -s staging/release.tar.gz production-like/release.tar.gz
+          printf 'Verified source run: %s\nSource commit: %s\nArtifact ID: %s\nRelease file SHA-256: %s\n' \
+            "$SOURCE_RUN_ID" "$SOURCE_COMMIT" "$ARTIFACT_ID" "$staging_sha"
+
+Verified course plan date: 2026-11-04
